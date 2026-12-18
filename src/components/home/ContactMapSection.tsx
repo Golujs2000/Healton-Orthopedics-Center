@@ -9,9 +9,10 @@ export function ContactMapSection() {
   if (!store) return null;
   const { config } = store;
 
-  const mapQuery = encodeURIComponent(
-    'Mithila Chowk, opposite Saraswati Vidya Mandir, Manigachhi, Bihar 847422'
-  );
+  const mapEmbedUrl =
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3579.5358146427257!2d86.1468873741932!3d26.211774189863885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39edd1e84a95630b%3A0x3287fc686a8a5a40!2sHEALTON%20ORTHOPEICS%20CENTER!5e0!3m2!1sen!2sin!4v1797589194741!5m2!1sen!2sin';
+  const mapDirectionsUrl =
+    'https://www.google.com/maps/search/?api=1&query=26.211774189863885,86.1468873741932';
 
   return (
     <section id="contact" className="border-t border-slate-200 bg-[#F8FAFC] py-14 sm:py-18">
@@ -86,17 +87,18 @@ export function ContactMapSection() {
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
             <iframe
               title="Healton Orthopedics Center Location Map"
-              src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+              src={mapEmbedUrl}
               className="h-[360px] w-full rounded-xl border-0 sm:h-[420px]"
+              allowFullScreen
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
             />
             <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1">
               <span className="text-xs font-medium text-slate-600">
                 Mithila Chowk, Opp. Saraswati Vidya Mandir, Manigachhi, Bihar 847422
               </span>
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+                href={mapDirectionsUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-700"
