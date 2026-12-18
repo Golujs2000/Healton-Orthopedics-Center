@@ -4,16 +4,48 @@ import {
   CalendarCheck,
   Globe,
   Menu,
-  Phone,
-  Stethoscope,
+  PhoneCall,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { useClinicStore } from '../../context/ClinicStoreContext';
 import { useLanguage } from '../../context/LanguageContext';
 
+export function BrandMark({ size = 'md' }: { size?: 'md' | 'lg' }) {
+  const box = size === 'lg' ? 'h-12 w-12 rounded-2xl' : 'h-10 w-10 rounded-xl';
+  return (
+    <div
+      className={`relative flex ${box} shrink-0 items-center justify-center bg-gradient-to-br from-sky-600 via-sky-500 to-teal-500 text-white shadow-md ring-2 ring-sky-100`}
+    >
+      {/* Bespoke Medical Cross + Orthopedic Spine Alignment Emblem */}
+      <svg
+        viewBox="0 0 32 32"
+        fill="none"
+        className="h-6 w-6"
+        aria-hidden="true"
+      >
+        <path
+          d="M13 5.5C13 4.67 13.67 4 14.5 4h3C18.33 4 19 4.67 19 5.5V13h7.5c.83 0 1.5.67 1.5 1.5v3c0 .83-.67 1.5-1.5 1.5H19v7.5c0 .83-.67 1.5-1.5 1.5h-3c-.83 0-1.5-.67-1.5-1.5V19H5.5C4.67 19 4 18.33 4 17.5v-3C4 13.67 4.67 13 5.5 13H13V5.5Z"
+          fill="white"
+          fillOpacity="0.22"
+        />
+        <circle cx="16" cy="9" r="2.1" fill="white" />
+        <circle cx="16" cy="16" r="2.5" fill="white" />
+        <circle cx="16" cy="23" r="2.1" fill="white" />
+        <path
+          d="M11.5 12.5C13 11.7 19 11.7 20.5 12.5M11.5 19.5C13 20.3 19 20.3 20.5 19.5"
+          stroke="white"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
 export function Navbar() {
   const { store } = useClinicStore();
-  const { lang, t, switchLanguage, localizedPath } = useLanguage();
+  const { lang, switchLanguage, localizedPath } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const location = useLocation();
@@ -30,12 +62,12 @@ export function Navbar() {
       isAnchor: false,
     },
     {
-      label: lang === 'hi' ? 'हमारे बारे में' : 'About',
+      label: lang === 'hi' ? 'हमारे बारे में' : 'About Us',
       to: localizedPath('/about'),
       isAnchor: false,
     },
     {
-      label: lang === 'hi' ? 'विभाग' : 'Departments',
+      label: lang === 'hi' ? 'विभाग एवं सेवाएँ' : 'Specialties',
       to: `${localizedPath('/')}#departments`,
       isAnchor: true,
     },
@@ -51,17 +83,30 @@ export function Navbar() {
     },
   ];
 
+  const isActive = (to: string, isAnchor: boolean) => {
+    if (isAnchor) return false;
+    return location.pathname === to;
+  };
+
   return (
     <>
-      {/* Slim, non-sticky, dismissible notice */}
+      {/* Optional Ultra-Slim Light Pill Announcement */}
       {config.announcementEnabled && !bannerDismissed && !isAdmin && (
-        <div className="no-print border-b border-sky-100 bg-sky-50 px-4 py-1.5 text-center text-xs font-medium text-sky-900">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
-            <span className="flex-1 truncate">{t(config.announcementText)}</span>
+        <div className="no-print border-b border-sky-100/80 bg-gradient-to-r from-sky-50 via-teal-50/60 to-sky-50 px-4 py-1.5 text-xs text-slate-700">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+            <div className="flex flex-1 items-center justify-center gap-2 truncate font-medium">
+              <span className="inline-flex items-center gap-1 rounded-full bg-sky-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                <Sparkles className="h-2.5 w-2.5" />
+                {lang === 'hi' ? 'ओपीडी सूचना' : 'OPD Live'}
+              </span>
+              <span className="truncate text-slate-800">
+                {config.announcementText[lang]}
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => setBannerDismissed(true)}
-              className="rounded p-0.5 text-sky-700 hover:bg-sky-100"
+              className="rounded-full p-1 text-slate-400 transition hover:bg-white hover:text-slate-700"
               aria-label="Dismiss announcement"
             >
               <X className="h-3.5 w-3.5" />
@@ -70,75 +115,78 @@ export function Navbar() {
         </div>
       )}
 
-      {/* Single compact sticky navigation bar */}
-      <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5">
+      {/* Refined Single Sticky Glass Header */}
+      <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
           <Link
             to={localizedPath('/')}
-            className="flex items-center gap-2.5 text-left"
+            className="group flex items-center gap-3 text-left"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-xs">
-              <Stethoscope className="h-5 w-5" />
-            </div>
+            <BrandMark />
             <div>
-              <div className="font-display text-sm font-bold leading-tight text-slate-900 sm:text-base">
-                {t(config.clinicName)}
+              <div className="flex items-center gap-1.5">
+                <span className="font-display text-base font-extrabold tracking-tight text-slate-900 transition group-hover:text-sky-700 sm:text-lg">
+                  {lang === 'hi' ? 'हिल्टन ऑर्थोपेडिक्स सेंटर' : 'Healton Orthopedics'}
+                </span>
+                <span className="hidden rounded-md border border-teal-200 bg-teal-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-teal-700 sm:inline-block">
+                  {lang === 'hi' ? 'पॉलीक्लिनिक' : 'Center'}
+                </span>
               </div>
-              <div className="text-[11px] font-medium text-teal-700">
+              <div className="text-[11px] font-medium text-slate-500">
                 {lang === 'hi'
-                  ? 'डॉ० पवन कुमार (MS ऑर्थो) • मनीगाछी'
+                  ? 'डॉ० पवन कुमार (MS ऑर्थो) • मनीगाछी, दरभंगा'
                   : 'Dr. Pawan Kumar (MS Ortho) • Manigachhi'}
               </div>
             </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden items-center gap-5 lg:flex">
-            {navLinks.map((item) =>
-              item.isAnchor ? (
-                <a
-                  key={item.label}
-                  href={item.to}
-                  className="text-sm font-medium text-slate-700 transition-colors hover:text-sky-600"
-                >
+          {/* Desktop Nav Pills */}
+          <nav className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-slate-50/80 p-1 lg:flex">
+            {navLinks.map((item) => {
+              const active = isActive(item.to, item.isAnchor);
+              const cls = `rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                active
+                  ? 'bg-white text-sky-700 shadow-xs ring-1 ring-slate-200/70'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+              }`;
+              return item.isAnchor ? (
+                <a key={item.label} href={item.to} className={cls}>
                   {item.label}
                 </a>
               ) : (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  className="text-sm font-medium text-slate-700 transition-colors hover:text-sky-600"
-                >
+                <Link key={item.label} to={item.to} className={cls}>
                   {item.label}
                 </Link>
-              )
-            )}
+              );
+            })}
           </nav>
 
-          {/* Right Controls */}
+          {/* Right Action Cluster */}
           <div className="flex items-center gap-2">
             <a
               href={`tel:+91${config.phones[0]}`}
-              className="hidden items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1.5 text-xs font-bold text-sky-700 hover:bg-sky-100 xl:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-2xs transition hover:border-sky-300 hover:text-sky-700 xl:inline-flex"
             >
-              <Phone className="h-3.5 w-3.5" />
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-sky-50 text-sky-600">
+                <PhoneCall className="h-3 w-3" />
+              </span>
               {config.phones[0]}
             </a>
 
-            {/* Language Route Switcher */}
+            {/* Language Switcher Pill */}
             {!isAdmin && (
               <div
-                className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold"
+                className="inline-flex items-center rounded-full border border-slate-200 bg-slate-100/90 p-0.5 text-xs font-bold"
                 role="group"
                 aria-label="Language Switcher"
               >
                 <button
                   type="button"
                   onClick={() => switchLanguage('en')}
-                  className={`inline-flex items-center gap-1 rounded-md px-2 py-1 transition ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition ${
                     lang === 'en'
-                      ? 'bg-white text-sky-700 shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-sky-700 shadow-xs'
+                      : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
                   <Globe className="h-3 w-3" />
@@ -147,10 +195,10 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => switchLanguage('hi')}
-                  className={`rounded-md px-2 py-1 transition ${
+                  className={`rounded-full px-2.5 py-1 transition ${
                     lang === 'hi'
-                      ? 'bg-white text-sky-700 shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-sky-700 shadow-xs'
+                      : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
                   हिंदी
@@ -160,16 +208,16 @@ export function Navbar() {
 
             <Link
               to={localizedPath('/book-appointment')}
-              className="hidden items-center gap-1.5 rounded-lg bg-green-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-green-700 sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 px-4 py-2 text-xs font-bold text-white shadow-sm ring-1 ring-emerald-700/10 transition hover:from-emerald-700 hover:to-green-700 hover:shadow-md sm:inline-flex"
             >
-              <CalendarCheck className="h-4 w-4" />
+              <CalendarCheck className="h-3.5 w-3.5" />
               {lang === 'hi' ? 'परामर्श बुक करें' : 'Book Consultation'}
             </Link>
 
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-1.5 text-slate-700 hover:bg-slate-50 lg:hidden"
+              className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50 lg:hidden"
               aria-label="Toggle menu"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -177,17 +225,17 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Dropdown */}
+        {/* Mobile Menu */}
         {mobileOpen && (
-          <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden">
-            <div className="flex flex-col gap-2">
+          <div className="border-t border-slate-200/80 bg-white px-4 py-4 shadow-lg lg:hidden">
+            <div className="flex flex-col gap-1.5">
               {navLinks.map((item) =>
                 item.isAnchor ? (
                   <a
                     key={item.label}
                     href={item.to}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-700"
+                    className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700"
                   >
                     {item.label}
                   </a>
@@ -196,19 +244,27 @@ export function Navbar() {
                     key={item.label}
                     to={item.to}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-700"
+                    className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700"
                   >
                     {item.label}
                   </Link>
                 )
               )}
-              <div className="mt-1 flex flex-wrap gap-2 border-t border-slate-100 pt-2">
+              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
+                <a
+                  href={`tel:+91${config.phones[0]}`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2.5 text-xs font-bold text-sky-700"
+                >
+                  <PhoneCall className="h-3.5 w-3.5" />
+                  {config.phones[0]}
+                </a>
                 <Link
                   to={localizedPath('/book-appointment')}
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 rounded-lg bg-green-600 px-3 py-2 text-center text-sm font-semibold text-white"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white"
                 >
-                  {lang === 'hi' ? 'व्हाट्सएप बुकिंग' : 'Book via WhatsApp'}
+                  <CalendarCheck className="h-3.5 w-3.5" />
+                  {lang === 'hi' ? 'परामर्श बुक करें' : 'Book Online'}
                 </Link>
               </div>
             </div>

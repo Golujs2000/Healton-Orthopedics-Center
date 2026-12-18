@@ -4,12 +4,11 @@
   color-scheme: light;
   --bg-page: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-tint: #eff6ff;
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --brand-primary: #0284c7;
+  --brand-deep: #0369a1;
   --brand-teal: #0d9488;
-  --whatsapp-green: #16a34a;
 }
 
 html {
@@ -20,13 +19,60 @@ html {
 }
 
 body {
-  font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
   background-color: #f8fafc;
   color: #0f172a;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, .font-display {
-  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Inter', sans-serif;
+  font-family: 'Outfit', 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Luminous light medical patterns & surfaces */
+.bg-medical-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(2, 132, 199, 0.10) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.bg-hero-aurora {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(186, 230, 253, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 55% at 88% 18%, rgba(153, 246, 228, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 95%, rgba(254, 243, 199, 0.40) 0%, transparent 65%),
+    linear-gradient(180deg, #f0f9ff 0%, #ffffff 55%, #f8fafc 100%);
+}
+
+.shadow-soft-xl {
+  box-shadow:
+    0 20px 45px -15px rgba(15, 23, 42, 0.08),
+    0 8px 18px -8px rgba(2, 132, 199, 0.08);
+}
+
+.shadow-card-hover {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.shadow-card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 22px 40px -14px rgba(2, 132, 199, 0.14),
+    0 8px 16px -6px rgba(15, 23, 42, 0.05);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
 }
 
 /* Clean light-theme print styles for appointment slips & OPD register */
