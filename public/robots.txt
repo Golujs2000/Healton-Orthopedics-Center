@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://healton-orthopedics-center.web.app/sitemap.xml

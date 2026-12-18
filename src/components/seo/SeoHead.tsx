@@ -1,0 +1,128 @@
+import { useEffect } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
+
+interface SeoHeadProps {
+  page?: 'home' | 'book' | 'my-appointments' | 'admin';
+}
+
+export function SeoHead({ page = 'home' }: SeoHeadProps) {
+  const { lang } = useLanguage();
+
+  useEffect(() => {
+    const origin =
+      typeof window !== 'undefined' ? window.location.origin : 'https://healton-orthopedics-center.web.app';
+
+    const titleMap = {
+      home: {
+        en: 'Healton Orthopedics Center | Bone, Spine, Obs & Gynae, Pediatrics, Medicine & Urology — Manigachhi, Bihar',
+        hi: 'हिल्टन ऑर्थोपेडिक्स सेंटर | हड्डी, नस, स्त्री व प्रसूति, बाल रोग, मेडिसिन एवं यूरोलॉजी — मनीगाछी, बिहार',
+      },
+      book: {
+        en: 'Book WhatsApp Appointment | Healton Orthopedics Center — Manigachhi',
+        hi: 'व्हाट्सएप अपॉइंटमेंट बुक करें | हिल्टन ऑर्थोपेडिक्स सेंटर — मनीगाछी',
+      },
+      'my-appointments': {
+        en: 'My Appointments & Token Slips | Healton Orthopedics Center',
+        hi: 'मेरे अपॉइंटमेंट एवं टोकन पर्ची | हिल्टन ऑर्थोपेडिक्स सेंटर',
+      },
+      admin: {
+        en: 'Clinic Admin Portal | Healton Orthopedics Center',
+        hi: 'क्लिनिक एडमिन पोर्टल | हिल्टन ऑर्थोपेडिक्स सेंटर',
+      },
+    };
+
+    const descMap = {
+      en: 'Healton Orthopedics Center & Super Speciality Polyclinic (Dr. Pawan Kumar, MBBS, MS Ortho) at Mithila Chowk, Opp. Saraswati Vidya Mandir, Manigachhi, Bihar 847422. Orthopedics, Trauma, Obs & Gynae, Pediatrics, General Medicine, Urology, Physiotherapy, Digital X-Ray & Dr. Lal PathLabs.',
+      hi: 'हिल्टन ऑर्थोपेडिक्स सेंटर एवं सुपर स्पेशियलिटी पॉलीक्लिनिक (डॉ० पवन कुमार, MBBS, MS ऑर्थोपेडिक) — मिथिला चौक, सरस्वती विद्या मंदिर के सामने, मनीगाछी, बिहार 847422। हड्डी, नस, स्त्री व प्रसूति, बाल रोग, जेनरल मेडिसिन, यूरोलॉजी, फिजियोथेरेपी, एक्स-रे एवं डॉ लाल पैथलैब्स सुविधा।',
+    };
+
+    document.title = titleMap[page][lang];
+
+    const setMeta = (name: string, content: string, isProp = false) => {
+      const attr = isProp ? 'property' : 'name';
+      let el = document.querySelector(`meta[${attr}="${name}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, name);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    setMeta('description', descMap[lang]);
+    setMeta('og:title', titleMap[page][lang], true);
+    setMeta('og:description', descMap[lang], true);
+    setMeta('og:locale', lang === 'hi' ? 'hi_IN' : 'en_IN', true);
+
+    const setLink = (rel: string, href: string, hreflang?: string) => {
+      const selector = hreflang
+        ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+        : `link[rel="${rel}"]:not([hreflang])`;
+      let el = document.querySelector(selector);
+      if (!el) {
+        el = document.createElement('link');
+        el.setAttribute('rel', rel);
+        if (hreflang) el.setAttribute('hreflang', hreflang);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('href', href);
+    };
+
+    const enPath = page === 'home' ? '/' : `/${page}`;
+    const hiPath = page === 'home' ? '/hi' : `/hi/${page}`;
+
+    if (page !== 'admin') {
+      setLink('canonical', `${origin}${lang === 'hi' ? hiPath : enPath}`);
+      setLink('alternate', `${origin}${enPath}`, 'en-IN');
+      setLink('alternate', `${origin}${hiPath}`, 'hi-IN');
+      setLink('alternate', `${origin}${enPath}`, 'x-default');
+    }
+
+    // JSON-LD MedicalClinic structured data
+    const schemaId = 'healton-medical-clinic-jsonld';
+    let script = document.getElementById(schemaId);
+    if (!script) {
+      script = document.createElement('script');
+      script.id = schemaId;
+      script.setAttribute('type', 'application/ld+json');
+      document.head.appendChild(script);
+    }
+
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'MedicalClinic',
+      name:
+        lang === 'hi'
+          ? 'हिल्टन ऑर्थोपेडिक्स सेंटर (हिल्टन ऑर्थो क्लिनिक)'
+          : 'Healton Orthopedics Center',
+      description: descMap[lang],
+      url: `${origin}${lang === 'hi' ? hiPath : enPath}`,
+      telephone: ['+91-9325801907', '+91-9661772013'],
+      email: 'healtonhealthcare@gmail.com',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress:
+          lang === 'hi'
+            ? 'मिथिला चौक, सरस्वती विद्या मंदिर के सामने'
+            : 'Mithila Chowk, opposite Saraswati Vidya Mandir',
+        addressLocality: 'Manigachhi',
+        addressRegion: 'Bihar',
+        postalCode: '847422',
+        addressCountry: 'IN',
+      },
+      medicalSpecialty: [
+        'Orthopedic',
+        'Obstetrics',
+        'Gynecology',
+        'Pediatric',
+        'GeneralMedicine',
+        'Urology',
+        'Physiotherapy',
+      ],
+    };
+
+    script.textContent = JSON.stringify(schema);
+  }, [lang, page]);
+
+  return null;
+}

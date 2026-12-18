@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-18T10:00:00.000Z",
+  "config": {
+    "clinicName": {
+      "en": "Healton Orthopedics Center",
+      "hi": "हिल्टन ऑर्थोपेडिक्स सेंटर (हिल्टन ऑर्थो क्लिनिक)"
+    },
+    "subTitle": {
+      "en": "Super Speciality Polyclinic, OPD & Authorised Dr. Lal PathLabs Collection Centre",
+      "hi": "सुपर स्पेशियलिटी पॉलीक्लिनिक, ओपीडी एवं डॉ लाल पैथलैब्स अधिकृत जाँच केंद्र"
+    },
+    "address": {
+      "en": "Mithila Chowk, opposite Saraswati Vidya Mandir, Manigachhi, Darbhanga, Bihar 847422",
+      "hi": "मिथिला चौक, सरस्वती विद्या मंदिर स्कूल के सामने, मनीगाछी, दरभंगा, बिहार 847422"
+    },
+    "phones": ["9325801907", "9661772013"],
+    "whatsappNumbers": ["9325801907", "9661772013"],
+    "email": "healtonhealthcare@gmail.com",
+    "opdHours": {
+      "en": "Mon – Sun: 9:00 AM – 8:00 PM (Emergency Trauma Care Available)",
+      "hi": "सोमवार – रविवार: सुबह 9:00 बजे – शाम 8:00 बजे (आपातकालीन सेवा उपलब्ध)"
+    },
+    "announcementEnabled": true,
+    "announcementText": {
+      "en": "Dr. Pawan Kumar (MBBS, MS Ortho) OPD Daily • Digital X-Ray, ECG, Ultrasound & Dr. Lal PathLabs Tests Available",
+      "hi": "डॉ० पवन कुमार (MBBS, MS ऑर्थोपेडिक) प्रतिदिन ओपीडी • डिजिटल एक्स-रे, ईसीजी, अल्ट्रासाउंड एवं डॉ लाल पैथलैब्स जाँच सुविधा उपलब्ध"
+    },
+    "adminPin": "9325"
+  },
+  "doctors": [
+    {
+      "id": "dr-pawan-kumar",
+      "name": {
+        "en": "Dr. Pawan Kumar",
+        "hi": "डॉ० पवन कुमार"
+      },
+      "qualifications": {
+        "en": "MBBS, MS (Orthopedics)",
+        "hi": "एम.बी.बी.एस., एम.एस. (ऑर्थोपेडिक)"
+      },
+      "role": {
+        "en": "Bone, Nerve Specialist & Orthopedic Surgeon",
+        "hi": "हड्डी, नस रोग विशेषज्ञ एवं सर्जन"
+      },
+      "specializations": {
+        "en": "Orthopedic Surgery • Trauma Care • Joint & Spine Disorders",
+        "hi": "ऑर्थोपेडिक सर्जरी • ट्रोमा केयर • जोड़ एवं रीढ़ की बीमारियाँ"
+      },
+      "bio": {
+        "en": "Dedicated orthopedic and trauma surgeon providing evidence-based fracture care, computer-guided plastering, steel implant fixation/removal, arthritis management, and spine & nerve treatment in Manigachhi and Darbhanga.",
+        "hi": "मनीगाछी और दरभंगा क्षेत्र में हड्डी, जोड़, नस एवं रीढ़ के रोगों, फ्रैक्चर प्लास्टर, स्टील लगाने व निकालने और ट्रोमा केयर के लिए अनुभवी एवं विश्वसनीय ऑर्थोपेडिक सर्जन।"
+      },
+      "photo": "/images/dr-pawan-kumar.jpg",
+      "opdHours": {
+        "en": "Daily: 9:00 AM – 8:00 PM",
+        "hi": "प्रतिदिन: सुबह 9:00 – शाम 8:00"
+      },
+      "isLead": true
+    }
+  ],
+  "services": [
+    {
+      "id": "orthopedics-spine",
+      "name": {
+        "en": "Orthopedics, Joint & Spine Care",
+        "hi": "हड्डी, जोड़ एवं रीढ़ रोग विभाग (ऑर्थोपेडिक ओपीडी)"
+      },
+      "shortTag": {
+        "en": "Lead Specialty",
+        "hi": "प्रमुख विभाग"
+      },
+      "description": {
+        "en": "Comprehensive diagnosis and treatment for bone pain, knee & hip arthritis, cervical/lumbar spondylitis, slip disc, sciatica, and nerve compression.",
+        "hi": "हड्डी व जोड़ दर्द, गठिया, कमर व गर्दन दर्द, स्लिप डिस्क, साइटिका और नस दबने की समस्या का संपूर्ण इलाज।"
+      },
+      "highlights": {
+        "en": ["Bone & Joint Arthritis Care", "Spine, Neck & Back Pain", "Nerve & Sciatica Treatment"],
+        "hi": ["हड्डी व जोड़ रोग का इलाज", "कमर, गर्दन व रीढ़ दर्द", "नस व साइटिका विशेषज्ञ परामर्श"]
+      },
+      "icon": "Bone",
+      "accentColor": "sky",
+      "doctorName": {
+        "en": "Dr. Pawan Kumar (MS Ortho)",
+        "hi": "डॉ० पवन कुमार (MS ऑर्थो)"
+      },
+      "opdSchedule": {
+        "en": "Daily 9 AM – 8 PM",
+        "hi": "प्रतिदिन सुबह 9 – शाम 8"
+      },
+      "active": true
+    },
+    {
+      "id": "trauma-plaster-ot",
+      "name": {
+        "en": "Trauma, Minor OT & Digital Plaster",
+        "hi": "ट्रोमा केयर, माइनर ओटी एवं कंप्यूटर प्लास्टर"
+      },
+      "shortTag": {
+        "en": "Fracture & Surgery",
+        "hi": "फ्रैक्चर एवं सर्जरी"
+      },
+      "description": {
+        "en": "Emergency fracture stabilization, computer-guided plastering, steel rod/plate fixation & implant removal, suturing, and sterile minor surgical procedures.",
+        "hi": "कंप्यूटर देख कर प्लास्टर की सुविधा, प्लास्टर ओटी सर्जरी, स्टील लगाने और निकालने, टाँके व ड्रेसिंग की सुविधा उपलब्ध।"
+      },
+      "highlights": {
+        "en": ["Computer-Guided Plaster", "Steel Implant Fixation & Removal", "Minor OT, Dressing & Suturing"],
+        "hi": ["कंप्यूटर देख कर प्लास्टर", "स्टील लगाना और निकालना", "माइनर ओटी, ड्रेसिंग व टाँके"]
+      },
+      "icon": "ShieldPlus",
+      "accentColor": "indigo",
+      "doctorName": {
+        "en": "Dr. Pawan Kumar",
+        "hi": "डॉ० पवन कुमार"
+      },
+      "opdSchedule": {
+        "en": "Daily + Emergency",
+        "hi": "प्रतिदिन + आपातकालीन"
+      },
+      "active": true
+    },
+    {
+      "id": "obs-gynae",
+      "name": {
+        "en": "Obstetrics & Gynecology (Obs & Gynae)",
+        "hi": "स्त्री एवं प्रसूति रोग विभाग (Obs & Gynae)"
+      },
+      "shortTag": {
+        "en": "Women's Health",
+        "hi": "महिला स्वास्थ्य"
+      },
+      "description": {
+        "en": "Dedicated women's healthcare covering antenatal pregnancy checkups, high-risk pregnancy monitoring, menstrual/PCOD care, and postnatal guidance.",
+        "hi": "गर्भावस्था जाँच (ANC), महिला स्वास्थ्य परामर्श, मासिक धर्म व पीसीओडी (PCOD) समस्या और प्रसूति संबंधी देखभाल।"
+      },
+      "highlights": {
+        "en": ["Antenatal & Pregnancy Checkup", "PCOD / Menstrual Care", "Women's Wellness & Ultrasound"],
+        "hi": ["गर्भावस्था जाँच व परामर्श", "माहवारी व पीसीओडी इलाज", "महिला स्वास्थ्य एवं अल्ट्रासाउंड"]
+      },
+      "icon": "HeartHandshake",
+      "accentColor": "rose",
+      "doctorName": {
+        "en": "Specialist Obs & Gynae OPD",
+        "hi": "स्त्री एवं प्रसूति रोग विशेषज्ञ ओपीडी"
+      },
+      "opdSchedule": {
+        "en": "Scheduled Specialist OPD",
+        "hi": "नियमित विशेषज्ञ ओपीडी"
+      },
+      "active": true
+    },
+    {
+      "id": "pediatrics",
+      "name": {
+        "en": "Pediatrics & Child Care",
+        "hi": "बाल एवं शिशु रोग विभाग (Pediatrics)"
+      },
+      "shortTag": {
+        "en": "Child & Newborn",
+        "hi": "शिशु एवं बाल रोग"
+      },
+      "description": {
+        "en": "Gentle medical care for infants, children, and adolescents — fever, seasonal infections, growth & nutrition tracking, and immunization consultation.",
+        "hi": "नवजात एवं बच्चों का इलाज, बुखार व मौसमी संक्रमण, शारीरिक विकास जाँच और टीकाकरण (वैक्सीनेशन) परामर्श।"
+      },
+      "highlights": {
+        "en": ["Newborn & Child Fever Care", "Vaccination / Immunization Advice", "Growth & Nutrition Monitoring"],
+        "hi": ["बच्चों का इलाज व बुखार", "टीकाकरण परामर्श", "शिशु विकास एवं पोषण"]
+      },
+      "icon": "Baby",
+      "accentColor": "amber",
+      "doctorName": {
+        "en": "Specialist Pediatrics OPD",
+        "hi": "बाल रोग विशेषज्ञ ओपीडी"
+      },
+      "opdSchedule": {
+        "en": "Daily / Scheduled OPD",
+        "hi": "नियमित ओपीडी"
+      },
+      "active": true
+    },
+    {
+      "id": "general-medicine",
+      "name": {
+        "en": "General Medicine & Day-Care",
+        "hi": "जेनरल मेडिसिन एवं डे-केयर विभाग"
+      },
+      "shortTag": {
+        "en": "Physician OPD",
+        "hi": "सामान्य चिकित्सा"
+      },
+      "description": {
+        "en": "Primary & chronic physician care for fever, typhoid/malaria, Blood Pressure (BP), Diabetes (Sugar), gastric, thyroid, respiratory issues, and IV day-care.",
+        "hi": "बुखार, बीपी (ब्लड प्रेशर), शुगर (डायबिटीज), थायराइड, गैस, सांस व सामान्य रोगों का इलाज, डे-केयर एवं इन-हाउस फार्मेसी।"
+      },
+      "highlights": {
+        "en": ["Fever, BP & Diabetes (Sugar)", "Day-Care Observation & IV Drip", "In-House Pharmacy Available"],
+        "hi": ["बुखार, बीपी, शुगर, सामान्य रोग", "डे-केयर एवं स्लाइन सुविधा", "फार्मेसी (दवा) सुविधा उपलब्ध"]
+      },
+      "icon": "Stethoscope",
+      "accentColor": "emerald",
+      "doctorName": {
+        "en": "General Physician OPD",
+        "hi": "मेडिसिन ओपीडी विशेषज्ञ"
+      },
+      "opdSchedule": {
+        "en": "Daily 9 AM – 8 PM",
+        "hi": "प्रतिदिन सुबह 9 – शाम 8"
+      },
+      "active": true
+    },
+    {
+      "id": "urology",
+      "name": {
+        "en": "Urology & Kidney Stone Care",
+        "hi": "यूरोलॉजी (मूत्र एवं किडनी रोग विभाग)"
+      },
+      "shortTag": {
+        "en": "Urology OPD",
+        "hi": "मूत्र एवं पथरी रोग"
+      },
+      "description": {
+        "en": "Specialized consultation for kidney & urinary tract stones, burning urination (UTI), prostate enlargement (BPH), bladder issues, and male urological health.",
+        "hi": "गुर्दे व पेशाब की पथरी, पेशाब में जलन या रुकावट (UTI), प्रोस्टेट वृद्धि (BPH) और मूत्र रोगों का विशेषज्ञ परामर्श।"
+      },
+      "highlights": {
+        "en": ["Kidney & Urinary Stone Care", "UTI & Prostate (BPH) Treatment", "Ultrasound & Renal Lab Support"],
+        "hi": ["किडनी व पेशाब की पथरी", "प्रोस्टेट व मूत्र संक्रमण इलाज", "अल्ट्रासाउंड एवं किडनी जाँच"]
+      },
+      "icon": "Droplets",
+      "accentColor": "violet",
+      "doctorName": {
+        "en": "Urology Specialist OPD",
+        "hi": "यूरोलॉजी विशेषज्ञ ओपीडी"
+      },
+      "opdSchedule": {
+        "en": "Scheduled Specialist OPD",
+        "hi": "नियमित विशेषज्ञ ओपीडी"
+      },
+      "active": true
+    },
+    {
+      "id": "physiotherapy",
+      "name": {
+        "en": "Physiotherapy & Rehabilitation",
+        "hi": "फिजियोथेरेपी एवं रिहैबिलिटेशन सेंटर"
+      },
+      "shortTag": {
+        "en": "Pain & Mobility",
+        "hi": "दर्द एवं पुनर्वास"
+      },
+      "description": {
+        "en": "Targeted rehabilitation for post-fracture stiffness, frozen shoulder, knee osteoarthritis, paralysis recovery, and back/neck muscle strengthening.",
+        "hi": "प्लास्टर के बाद जकड़न, कमर-घुटने-कंधे का दर्द, लकवा (पैरालिसिस) रिकवरी और नसों की कमजोरी के लिए फिजियोथेरेपी।"
+      },
+      "highlights": {
+        "en": ["Post-Fracture Joint Mobility", "Paralysis & Stroke Rehab", "Electrotherapy & Pain Relief"],
+        "hi": ["फ्रैक्चर के बाद जकड़न सुधार", "लकवा व स्पाइन रिहैबिलिटेशन", "आधुनिक दर्द निवारण थेरेपी"]
+      },
+      "icon": "Activity",
+      "accentColor": "teal",
+      "doctorName": {
+        "en": "Physiotherapy Unit",
+        "hi": "फिजियोथेरेपी यूनिट"
+      },
+      "opdSchedule": {
+        "en": "Daily 9 AM – 7 PM",
+        "hi": "प्रतिदिन सुबह 9 – शाम 7"
+      },
+      "active": true
+    },
+    {
+      "id": "modern-diagnostics",
+      "name": {
+        "en": "Digital X-Ray, ECG & Ultrasound (USG)",
+        "hi": "आधुनिक डायग्नोस्टिक्स: डिजिटल एक्स-रे, ईसीजी एवं अल्ट्रासाउंड"
+      },
+      "shortTag": {
+        "en": "In-House Imaging",
+        "hi": "क्लीनिक जाँच सुविधा"
+      },
+      "description": {
+        "en": "Fast, high-resolution Digital X-Ray for fractures, ECG heart checkup, and Ultrasound (USG) scans with same-day doctor report review.",
+        "hi": "डिजिटल एक्स-रे, हृदय की ईसीजी (ECG) जाँच और अल्ट्रासाउंड (USG) की सुविधा — डॉक्टर द्वारा तुरंत रिपोर्ट देखी जाएगी।"
+      },
+      "highlights": {
+        "en": ["Digital X-Ray Facility", "ECG Heart Screening", "Ultrasound (USG) & Report Review"],
+        "hi": ["डिजिटल एक्स-रे सुविधा", "ईसीजी (ECG) जाँच", "अल्ट्रासाउंड एवं डॉक्टर रिपोर्ट समीक्षा"]
+      },
+      "icon": "ScanLine",
+      "accentColor": "sky",
+      "opdSchedule": {
+        "en": "Daily 8 AM – 8 PM",
+        "hi": "प्रतिदिन सुबह 8 – शाम 8"
+      },
+      "active": true
+    },
+    {
+      "id": "lal-pathlabs",
+      "name": {
+        "en": "Dr. Lal PathLabs Authorised Centre",
+        "hi": "डॉ लाल पैथलैब्स अधिकृत जाँच केंद्र"
+      },
+      "shortTag": {
+        "en": "Authorised Lab",
+        "hi": "अधिकृत पैथोलॉजी"
+      },
+      "description": {
+        "en": "Authorised Dr. Lal PathLabs sample collection centre for accurate blood, urine, thyroid, sugar, kidney, liver, and full-body preventive packages.",
+        "hi": "रक्त, पेशाब, शुगर, थायराइड, किडनी, लिवर और फुल बॉडी हेल्थ पैकेज के लिए डॉ लाल पैथलैब्स का अधिकृत कलेक्शन सेंटर।"
+      },
+      "highlights": {
+        "en": ["Trusted NABL-Grade Reports", "Full Body Health Packages", "Fast Digital & Printed Reports"],
+        "hi": ["विश्वसनीय डॉ लाल पैथलैब्स रिपोर्ट", "फुल बॉडी जाँच पैकेज", "सटीक एवं समय पर रिपोर्ट"]
+      },
+      "icon": "FlaskConical",
+      "accentColor": "amber",
+      "opdSchedule": {
+        "en": "Daily 7:30 AM – 7:00 PM",
+        "hi": "प्रतिदिन सुबह 7:30 – शाम 7:00"
+      },
+      "active": true
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-1",
+      "src": "/images/clinic-exterior-wide.jpg",
+      "category": "clinic",
+      "caption": {
+        "en": "Healton Ortho Clinic & Super Speciality Polyclinic Exterior, Manigachhi",
+        "hi": "हिल्टन ऑर्थो क्लिनिक एवं सुपर स्पेशियलिटी पॉलीक्लिनिक, मनीगाछी"
+      }
+    },
+    {
+      "id": "gal-2",
+      "src": "/images/clinic-exterior-signage.jpg",
+      "category": "clinic",
+      "caption": {
+        "en": "Authorised Dr. Lal PathLabs Centre, Digital X-Ray, ECG & Day-Care Wing",
+        "hi": "डॉ लाल पैथलैब्स अधिकृत केंद्र, डिजिटल एक्स-रे, ईसीजी एवं डे-केयर विंग"
+      }
+    },
+    {
+      "id": "gal-3",
+      "src": "/images/clinic-interior-1.jpg",
+      "category": "interior",
+      "caption": {
+        "en": "Patient Waiting Area & Diagnostic Reception",
+        "hi": "मरीज प्रतीक्षालय एवं डायग्नोस्टिक रिसेप्शन"
+      }
+    },
+    {
+      "id": "gal-4",
+      "src": "/images/clinic-interior-2.jpg",
+      "category": "interior",
+      "caption": {
+        "en": "Consultation & Sample Collection Room",
+        "hi": "परामर्श एवं सैंपल कलेक्शन कक्ष"
+      }
+    },
+    {
+      "id": "gal-5",
+      "src": "/images/clinic-pamphlet-hindi.jpg",
+      "category": "clinic",
+      "caption": {
+        "en": "Official Clinic OPD & Specialist Services Directory",
+        "hi": "हिल्टन ऑर्थो क्लिनिक सेवा विवरण"
+      }
+    },
+    {
+      "id": "gal-6",
+      "src": "/images/health-camp-1.jpg",
+      "category": "camp",
+      "caption": {
+        "en": "Community Diagnostic & Health Checkup Camp with Dr. Lal PathLabs",
+        "hi": "डॉ लाल पैथलैब्स के साथ सामुदायिक स्वास्थ्य जाँच शिविर"
+      }
+    },
+    {
+      "id": "gal-7",
+      "src": "/images/health-camp-2.jpg",
+      "category": "camp",
+      "caption": {
+        "en": "Free Health Camp & Patient Consultation Outreach, Manigachhi",
+        "hi": "निःशुल्क स्वास्थ्य शिविर एवं मरीज परामर्श, मनीगाछी"
+      }
+    }
+  ],
+  "appointments": []
+}
