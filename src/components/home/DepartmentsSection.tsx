@@ -160,7 +160,7 @@ export function DepartmentsSection() {
                     onClick={() => handleBookDept(service.id)}
                     className="inline-flex items-center gap-1 rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-700 transition hover:bg-sky-600 hover:text-white"
                   >
-                    {lang === 'hi' ? 'अपॉइंटमेंट लें' : 'Book OPD'}
+                    {lang === 'hi' ? 'परामर्श बुक करें' : 'Book OPD'}
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>

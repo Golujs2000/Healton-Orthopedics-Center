@@ -26,7 +26,7 @@ export function HomePage() {
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
               {lang === 'hi'
-                ? 'अभी अपना ओपीडी अपॉइंटमेंट बुक करें'
+                ? 'अभी अपना ओपीडी परामर्श बुक करें'
                 : 'Book Your OPD or Diagnostic Appointment'}
             </h2>
           </div>

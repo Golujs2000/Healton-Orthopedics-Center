@@ -87,7 +87,7 @@ export function LightFooter() {
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <Link to={localizedPath('/book-appointment')} className="text-slate-600 hover:text-sky-700">
-                {lang === 'hi' ? 'व्हाट्सएप अपॉइंटमेंट बुक करें' : 'Book WhatsApp Appointment'}
+                {lang === 'hi' ? 'व्हाट्सएप परामर्श बुक करें' : 'Book WhatsApp Consultation'}
               </Link>
             </li>
             <li>

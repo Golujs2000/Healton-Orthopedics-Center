@@ -44,12 +44,12 @@ export function MyAppointmentsPage() {
           <div>
             <h1 className="font-display text-2xl font-extrabold text-slate-900">
               {lang === 'hi'
-                ? 'मेरे अपॉइंटमेंट एवं टोकन पर्ची'
+                ? 'मेरी बुकिंग एवं टोकन पर्ची'
                 : 'My Appointments & Token Slips'}
             </h1>
             <p className="mt-1 text-sm text-slate-600">
               {lang === 'hi'
-                ? 'इस डिवाइस के लोकल फाइल स्टोर में सुरक्षित अपॉइंटमेंट सूची'
+                ? 'इस डिवाइस के लोकल फाइल स्टोर में सुरक्षित बुकिंग सूची'
                 : 'Saved locally in your clinic/device file store'}
             </p>
           </div>
@@ -58,7 +58,7 @@ export function MyAppointmentsPage() {
             className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-green-700"
           >
             <CalendarCheck className="h-4 w-4" />
-            {lang === 'hi' ? 'नया अपॉइंटमेंट बुक करें' : 'New Booking'}
+            {lang === 'hi' ? 'नई बुकिंग करें' : 'New Booking'}
           </Link>
         </div>
 
@@ -81,7 +81,7 @@ export function MyAppointmentsPage() {
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-10 text-center">
             <p className="text-sm font-medium text-slate-600">
               {lang === 'hi'
-                ? 'अभी कोई अपॉइंटमेंट नहीं मिला।'
+                ? 'अभी कोई बुकिंग नहीं मिली।'
                 : 'No appointments found yet.'}
             </p>
           </div>

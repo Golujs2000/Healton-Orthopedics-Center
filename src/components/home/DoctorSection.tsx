@@ -97,7 +97,7 @@ export function DoctorSection() {
             >
               <CalendarCheck className="h-4 w-4" />
               {lang === 'hi'
-                ? 'डॉ० पवन कुमार से अपॉइंटमेंट लें'
+                ? 'डॉ० पवन कुमार से परामर्श बुक करें'
                 : 'Book Consultation with Dr. Pawan Kumar'}
             </Link>
             <div className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-900">

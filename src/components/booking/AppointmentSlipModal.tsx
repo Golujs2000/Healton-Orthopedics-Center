@@ -34,7 +34,7 @@ export function AppointmentSlipModal({
           <div>
             <h3 className="font-display text-lg font-bold text-slate-900">
               {lang === 'hi'
-                ? 'अपॉइंटमेंट टोकन सुरक्षित हो गया'
+                ? 'परामर्श टोकन सुरक्षित हो गया'
                 : 'Appointment Token Saved'}
             </h3>
             <p className="text-xs text-slate-600">

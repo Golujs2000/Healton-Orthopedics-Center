@@ -19,11 +19,11 @@ export function SeoHead({ page = 'home' }: SeoHeadProps) {
       },
       book: {
         en: 'Book WhatsApp Appointment | Healton Orthopedics Center — Manigachhi',
-        hi: 'व्हाट्सएप अपॉइंटमेंट बुक करें | हिल्टन ऑर्थोपेडिक्स सेंटर — मनीगाछी',
+        hi: 'व्हाट्सएप परामर्श बुक करें | हिल्टन ऑर्थोपेडिक्स सेंटर — मनीगाछी',
       },
       'my-appointments': {
         en: 'My Appointments & Token Slips | Healton Orthopedics Center',
-        hi: 'मेरे अपॉइंटमेंट एवं टोकन पर्ची | हिल्टन ऑर्थोपेडिक्स सेंटर',
+        hi: 'मेरी बुकिंग एवं टोकन पर्ची | हिल्टन ऑर्थोपेडिक्स सेंटर',
       },
       admin: {
         en: 'Clinic Admin Portal | Healton Orthopedics Center',

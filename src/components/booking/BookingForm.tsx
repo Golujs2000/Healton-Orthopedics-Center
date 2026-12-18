@@ -109,7 +109,7 @@ export function BookingForm({ initialDepartmentId }: BookingFormProps) {
     } catch {
       setError(
         lang === 'hi'
-          ? 'अपॉइंटमेंट सेव करने में समस्या आई। पुनः प्रयास करें।'
+          ? 'परामर्श बुकिंग सेव करने में समस्या आई। पुनः प्रयास करें।'
           : 'Could not save appointment. Please try again.'
       );
     } finally {
@@ -127,7 +127,7 @@ export function BookingForm({ initialDepartmentId }: BookingFormProps) {
           <div>
             <h3 className="font-display text-xl font-bold text-slate-900">
               {lang === 'hi'
-                ? 'व्हाट्सएप अपॉइंटमेंट बुकिंग फॉर्म'
+                ? 'व्हाट्सएप परामर्श बुकिंग फॉर्म'
                 : 'WhatsApp Appointment Booking'}
             </h3>
             <p className="mt-1 text-xs text-slate-600 sm:text-sm">

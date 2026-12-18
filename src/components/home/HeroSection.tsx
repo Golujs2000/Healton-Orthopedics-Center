@@ -88,7 +88,7 @@ export function HeroSection() {
               className="inline-flex items-center gap-2 rounded-xl bg-green-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-green-700 sm:text-base"
             >
               <MessageCircle className="h-5 w-5" />
-              {lang === 'hi' ? 'व्हाट्सएप से अपॉइंटमेंट बुक करें' : 'Book Appointment on WhatsApp'}
+              {lang === 'hi' ? 'व्हाट्सएप से परामर्श बुक करें' : 'Book Appointment on WhatsApp'}
             </Link>
 
             <a

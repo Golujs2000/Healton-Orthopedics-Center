@@ -10,7 +10,7 @@ export function FloatingWhatsApp() {
 
   const text =
     lang === 'hi'
-      ? 'नमस्ते हिल्टन ऑर्थोपेडिक्स सेंटर (मनीगाछी), मुझे अपॉइंटमेंट/जाँच के बारे में जानकारी चाहिए।'
+      ? 'नमस्ते हिल्टन ऑर्थोपेडिक्स सेंटर (मनीगाछी), मुझे डॉक्टर से परामर्श / जाँच के लिए समय बुक करना है।'
       : 'Hello Healton Orthopedics Center (Manigachhi), I would like to inquire about an appointment.';
 
   return (

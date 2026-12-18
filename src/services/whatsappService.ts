@@ -14,7 +14,7 @@ export function buildBookingWhatsAppMessage(
   if (lang === 'hi') {
     return [
       `*नमस्ते हिल्टन ऑर्थोपेडिक्स सेंटर (मनीगाछी)*`,
-      `मुझे नया अपॉइंटमेंट बुक करना है:`,
+      `मुझे डॉक्टर से परामर्श के लिए समय बुक करना है:`,
       ``,
       `*टोकन आईडी:* ${apt.tokenNumber}`,
       `*मरीज का नाम:* ${apt.patientName}`,
@@ -26,7 +26,7 @@ export function buildBookingWhatsAppMessage(
       `*विजिट प्रकार:* ${apt.visitType}`,
       `*समस्या / लक्षण:* ${apt.symptoms || 'सामान्य परामर्श'}`,
       ``,
-      `कृपया अपॉइंटमेंट कन्फर्म करें। धन्यवाद!`,
+      `कृपया परामर्श समय कन्फर्म करें। धन्यवाद!`,
     ].join('\n');
   }
 
