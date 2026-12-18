@@ -5,7 +5,6 @@ import {
   Globe,
   Menu,
   Phone,
-  ShieldCheck,
   Stethoscope,
   X,
 } from 'lucide-react';
@@ -145,15 +144,6 @@ export function Navbar() {
             )}
 
             <Link
-              to="/admin"
-              className="hidden items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:inline-flex"
-              title="Clinic Admin Panel"
-            >
-              <ShieldCheck className="h-3.5 w-3.5 text-sky-600" />
-              Admin
-            </Link>
-
-            <Link
               to={localizedPath('/book-appointment')}
               className="hidden items-center gap-1.5 rounded-lg bg-green-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-green-700 sm:inline-flex"
             >
@@ -193,13 +183,6 @@ export function Navbar() {
                   className="flex-1 rounded-lg bg-green-600 px-3 py-2 text-center text-sm font-semibold text-white"
                 >
                   {lang === 'hi' ? 'व्हाट्सएप बुकिंग' : 'Book via WhatsApp'}
-                </Link>
-                <Link
-                  to="/admin"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700"
-                >
-                  Admin
                 </Link>
               </div>
             </div>
