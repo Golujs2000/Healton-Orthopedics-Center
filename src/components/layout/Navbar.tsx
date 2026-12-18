@@ -27,22 +27,27 @@ export function Navbar() {
     {
       label: lang === 'hi' ? 'होम' : 'Home',
       to: localizedPath('/'),
+      isAnchor: false,
+    },
+    {
+      label: lang === 'hi' ? 'हमारे बारे में' : 'About',
+      to: localizedPath('/about'),
+      isAnchor: false,
     },
     {
       label: lang === 'hi' ? 'विभाग' : 'Departments',
       to: `${localizedPath('/')}#departments`,
+      isAnchor: true,
     },
     {
-      label: lang === 'hi' ? 'डॉ० पवन कुमार' : 'Dr. Pawan Kumar',
-      to: `${localizedPath('/')}#doctor`,
-    },
-    {
-      label: lang === 'hi' ? 'गैलरी' : 'Gallery',
-      to: `${localizedPath('/')}#gallery`,
+      label: lang === 'hi' ? 'संपर्क' : 'Contact',
+      to: localizedPath('/contact'),
+      isAnchor: false,
     },
     {
       label: lang === 'hi' ? 'मेरी बुकिंग' : 'My Bookings',
       to: localizedPath('/my-appointments'),
+      isAnchor: false,
     },
   ];
 
@@ -89,15 +94,25 @@ export function Navbar() {
 
           {/* Desktop Nav */}
           <nav className="hidden items-center gap-5 lg:flex">
-            {navLinks.map((item) => (
-              <a
-                key={item.label}
-                href={item.to}
-                className="text-sm font-medium text-slate-700 transition-colors hover:text-sky-600"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navLinks.map((item) =>
+              item.isAnchor ? (
+                <a
+                  key={item.label}
+                  href={item.to}
+                  className="text-sm font-medium text-slate-700 transition-colors hover:text-sky-600"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  className="text-sm font-medium text-slate-700 transition-colors hover:text-sky-600"
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
           </nav>
 
           {/* Right Controls */}
@@ -166,16 +181,27 @@ export function Navbar() {
         {mobileOpen && (
           <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden">
             <div className="flex flex-col gap-2">
-              {navLinks.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.to}
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-700"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {navLinks.map((item) =>
+                item.isAnchor ? (
+                  <a
+                    key={item.label}
+                    href={item.to}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-700"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-700"
+                  >
+                    {item.label}
+                  </Link>
+                )
+              )}
               <div className="mt-1 flex flex-wrap gap-2 border-t border-slate-100 pt-2">
                 <Link
                   to={localizedPath('/book-appointment')}

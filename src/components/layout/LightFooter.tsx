@@ -86,6 +86,16 @@ export function LightFooter() {
           </h3>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
+              <Link to={localizedPath('/about')} className="text-slate-600 hover:text-sky-700">
+                {lang === 'hi' ? 'हमारे बारे में (About)' : 'About Our Clinic'}
+              </Link>
+            </li>
+            <li>
+              <Link to={localizedPath('/contact')} className="text-slate-600 hover:text-sky-700">
+                {lang === 'hi' ? 'संपर्क एवं पता (Contact)' : 'Contact & Directions'}
+              </Link>
+            </li>
+            <li>
               <Link to={localizedPath('/book-appointment')} className="text-slate-600 hover:text-sky-700">
                 {lang === 'hi' ? 'व्हाट्सएप परामर्श बुक करें' : 'Book WhatsApp Consultation'}
               </Link>
@@ -94,11 +104,6 @@ export function LightFooter() {
               <Link to={localizedPath('/my-appointments')} className="text-slate-600 hover:text-sky-700">
                 {lang === 'hi' ? 'मेरी बुकिंग एवं टोकन पर्ची' : 'My Bookings & Token Slips'}
               </Link>
-            </li>
-            <li>
-              <a href={`${localizedPath('/')}#doctor`} className="text-slate-600 hover:text-sky-700">
-                {lang === 'hi' ? 'डॉ० पवन कुमार परिचय' : 'Dr. Pawan Kumar Profile'}
-              </a>
             </li>
             <li>
               <Link to="/admin" className="text-slate-600 hover:text-sky-700">

@@ -5,6 +5,8 @@ import { Navbar } from './components/layout/Navbar';
 import { LightFooter } from './components/layout/LightFooter';
 import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp';
 import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
 import { BookAppointmentPage } from './pages/BookAppointmentPage';
 import { MyAppointmentsPage } from './pages/MyAppointmentsPage';
 import { AdminPage } from './pages/AdminPage';
@@ -32,11 +34,15 @@ function AppShell() {
         <Routes>
           {/* English Routes */}
           <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/book-appointment" element={<BookAppointmentPage />} />
           <Route path="/my-appointments" element={<MyAppointmentsPage />} />
 
           {/* Hindi Routes (Indexable for Hindi Search Queries) */}
           <Route path="/hi" element={<HomePage />} />
+          <Route path="/hi/about" element={<AboutPage />} />
+          <Route path="/hi/contact" element={<ContactPage />} />
           <Route path="/hi/book-appointment" element={<BookAppointmentPage />} />
           <Route path="/hi/my-appointments" element={<MyAppointmentsPage />} />
 

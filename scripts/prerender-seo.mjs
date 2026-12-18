@@ -36,6 +36,46 @@ const routes = [
     isHindi: true,
   },
   {
+    outFile: 'about/index.html',
+    lang: 'en-IN',
+    enPath: '/about',
+    hiPath: '/hi/about',
+    title: 'About Us | Healton Orthopedics Center & Dr. Pawan Kumar — Manigachhi, Bihar',
+    description:
+      'Learn about Healton Orthopedics Center & Super Speciality Polyclinic led by Dr. Pawan Kumar (MBBS, MS Ortho) at Mithila Chowk, Manigachhi, Bihar.',
+    isHindi: false,
+  },
+  {
+    outFile: 'hi/about/index.html',
+    lang: 'hi-IN',
+    enPath: '/about',
+    hiPath: '/hi/about',
+    title: 'हमारे बारे में | हिल्टन ऑर्थोपेडिक्स सेंटर एवं डॉ० पवन कुमार — मनीगाछी, बिहार',
+    description:
+      'डॉ० पवन कुमार (MBBS, MS ऑर्थोपेडिक) के नेतृत्व में हिल्टन ऑर्थोपेडिक्स सेंटर एवं सुपर स्पेशियलिटी पॉलीक्लिनिक, मनीगाछी, बिहार के बारे में जानें।',
+    isHindi: true,
+  },
+  {
+    outFile: 'contact/index.html',
+    lang: 'en-IN',
+    enPath: '/contact',
+    hiPath: '/hi/contact',
+    title: 'Contact & Directions | Healton Orthopedics Center — Mithila Chowk, Manigachhi',
+    description:
+      'Address: Mithila Chowk, Opp. Saraswati Vidya Mandir, Manigachhi, Bihar 847422. Call +91 9325801907 / 9661772013 or email healtonhealthcare@gmail.com.',
+    isHindi: false,
+  },
+  {
+    outFile: 'hi/contact/index.html',
+    lang: 'hi-IN',
+    enPath: '/contact',
+    hiPath: '/hi/contact',
+    title: 'संपर्क एवं पता | हिल्टन ऑर्थोपेडिक्स सेंटर — मिथिला चौक, मनीगाछी',
+    description:
+      'पता: मिथिला चौक, सरस्वती विद्या मंदिर के सामने, मनीगाछी, बिहार 847422। फोन: 9325801907 / 9661772013, ईमेल: healtonhealthcare@gmail.com।',
+    isHindi: true,
+  },
+  {
     outFile: 'book-appointment/index.html',
     lang: 'en-IN',
     enPath: '/book-appointment',

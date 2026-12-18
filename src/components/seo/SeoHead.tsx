@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface SeoHeadProps {
-  page?: 'home' | 'book' | 'my-appointments' | 'admin';
+  page?: 'home' | 'about' | 'contact' | 'book' | 'my-appointments' | 'admin';
 }
 
 export function SeoHead({ page = 'home' }: SeoHeadProps) {
@@ -16,6 +16,14 @@ export function SeoHead({ page = 'home' }: SeoHeadProps) {
       home: {
         en: 'Healton Orthopedics Center | Bone, Spine, Obs & Gynae, Pediatrics, Medicine & Urology — Manigachhi, Bihar',
         hi: 'हिल्टन ऑर्थोपेडिक्स सेंटर | हड्डी, नस, स्त्री व प्रसूति, बाल रोग, मेडिसिन एवं यूरोलॉजी — मनीगाछी, बिहार',
+      },
+      about: {
+        en: 'About Us | Healton Orthopedics Center & Dr. Pawan Kumar — Manigachhi, Bihar',
+        hi: 'हमारे बारे में | हिल्टन ऑर्थोपेडिक्स सेंटर एवं डॉ० पवन कुमार — मनीगाछी, बिहार',
+      },
+      contact: {
+        en: 'Contact & Directions | Healton Orthopedics Center — Mithila Chowk, Manigachhi',
+        hi: 'संपर्क एवं पता | हिल्टन ऑर्थोपेडिक्स सेंटर — मिथिला चौक, मनीगाछी',
       },
       book: {
         en: 'Book WhatsApp Appointment | Healton Orthopedics Center — Manigachhi',
