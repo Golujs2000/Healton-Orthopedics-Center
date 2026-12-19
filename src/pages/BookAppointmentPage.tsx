@@ -8,17 +8,18 @@ import { useLanguage } from '../context/LanguageContext';
 export function BookAppointmentPage() {
   const [searchParams] = useSearchParams();
   const initialDept = searchParams.get('dept') || undefined;
+  const initialSymptom = searchParams.get('symptom') || undefined;
   const { store } = useClinicStore();
   const { lang, localizedPath } = useLanguage();
 
   return (
-    <div className="bg-hero-aurora min-h-[82vh] py-10 sm:py-14">
+    <div className="min-h-[82vh] bg-[#F4F6F8] py-10 sm:py-12">
       <SeoHead page="book" />
       <div className="mx-auto max-w-4xl px-4">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
             to={localizedPath('/')}
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-bold text-slate-700 shadow-2xs hover:border-sky-300 hover:text-sky-700"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#0B2545] hover:bg-slate-50"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {lang === 'hi' ? 'होम पेज पर वापस जाएँ' : 'Back to Home'}
@@ -27,15 +28,18 @@ export function BookAppointmentPage() {
           {store && (
             <a
               href={`tel:+91${store.config.phones[0]}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-4 py-1.5 text-xs font-bold text-sky-700 shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#0B2545] tabular-nums"
             >
-              <PhoneCall className="h-3.5 w-3.5" />
+              <PhoneCall className="h-3.5 w-3.5 text-[#B91C1C]" />
               {lang === 'hi' ? 'हेल्पलाइन:' : 'Helpline:'} +91 {store.config.phones[0]}
             </a>
           )}
         </div>
 
-        <BookingForm initialDepartmentId={initialDept} />
+        <BookingForm
+          initialDepartmentId={initialDept}
+          initialSymptom={initialSymptom}
+        />
       </div>
     </div>
   );

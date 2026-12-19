@@ -72,6 +72,10 @@ export interface ClinicConfig {
   whatsappNumbers: string[];
   email: string;
   opdHours: LocalizedText;
+  socialLinks?: {
+    facebook: string;
+    instagram: string;
+  };
   announcementEnabled: boolean;
   announcementText: LocalizedText;
   adminPin: string;

@@ -10,23 +10,20 @@ export function FloatingWhatsApp() {
 
   const text =
     lang === 'hi'
-      ? 'नमस्ते हिल्टन ऑर्थोपेडिक्स सेंटर (मनीगाछी), मुझे डॉक्टर से परामर्श / जाँच के लिए समय बुक करना है।'
-      : 'Hello Healton Orthopedics Center (Manigachhi), I would like to book a consultation.';
+      ? 'नमस्ते हिल्टन ऑर्थोपेडिक्स सेंटर (मनीगाछी), मुझे डॉक्टर से दिखाने / जाँच के लिए समय बुक करना है।'
+      : 'Hello Healton Orthopedics Center (Manigachhi), I would like to book an OPD consultation.';
 
   return (
     <a
       href={`https://wa.me/919325801907?text=${encodeURIComponent(text)}`}
       target="_blank"
       rel="noreferrer"
-      className="no-print group fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-gradient-to-r from-emerald-600 to-green-600 p-2 pr-4 text-sm font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:shadow-xl"
-      aria-label="WhatsApp Healton Orthopedics Center"
+      className="no-print fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-lg border border-emerald-700 bg-[#15803D] px-4 py-2.5 text-sm font-bold text-white shadow-hospital-md transition hover:bg-[#166534]"
+      aria-label="WhatsApp Helpdesk — Healton Orthopedics Center"
     >
-      <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white/20">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-25" />
-        <MessageCircle className="relative h-5 w-5" />
-      </span>
+      <MessageCircle className="h-4 w-4" />
       <span className="hidden sm:inline">
-        {lang === 'hi' ? 'व्हाट्सएप सहायता' : 'Chat on WhatsApp'}
+        {lang === 'hi' ? 'व्हाट्सएप हेल्पडेस्क' : 'WhatsApp Helpdesk'}
       </span>
     </a>
   );

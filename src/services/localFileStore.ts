@@ -5,6 +5,44 @@ const IDB_NAME = 'healton_file_handles_db';
 const IDB_STORE = 'handles';
 const IDB_HANDLE_KEY = 'primary_json_file';
 
+const DEFAULT_SOCIAL_LINKS = {
+  facebook: 'https://www.facebook.com/profile.php?id=61597988901064',
+  instagram: 'https://www.instagram.com/healtonhospital/',
+};
+
+function sanitizeStore(
+  rawStore: ClinicDataStore,
+  seed?: ClinicDataStore
+): ClinicDataStore {
+  const baseServices = Array.isArray(rawStore.services)
+    ? rawStore.services
+    : seed?.services ?? [];
+  const filteredServices = baseServices.filter(
+    (s) => s.id.toLowerCase() !== 'urology' && !/urology|यूरोलॉजी/i.test(s.name?.en || '')
+  );
+
+  // If upgrading from v1 cached browser store, also ensure updated v2 copy defaults when missing
+  const config = {
+    ...(seed?.config ?? {}),
+    ...rawStore.config,
+    socialLinks: {
+      facebook:
+        rawStore.config?.socialLinks?.facebook || DEFAULT_SOCIAL_LINKS.facebook,
+      instagram:
+        rawStore.config?.socialLinks?.instagram || DEFAULT_SOCIAL_LINKS.instagram,
+    },
+  };
+
+  return {
+    ...(seed ?? {}),
+    ...rawStore,
+    version: Math.max(rawStore.version ?? 1, seed?.version ?? 2),
+    config,
+    services: filteredServices.length > 0 ? filteredServices : (seed?.services ?? []),
+    appointments: Array.isArray(rawStore.appointments) ? rawStore.appointments : [],
+  };
+}
+
 export type StorageMode = 'disk-api' | 'local-file-handle' | 'browser-storage';
 
 export interface FileStoreStatus {
@@ -151,13 +189,14 @@ export async function loadInitialStore(): Promise<{
   // 1. Try Vite local disk API (active during local clinic PC `npm run dev`)
   const diskData = await tryReadFromViteDiskApi();
   if (diskData) {
-    localStorage.setItem(LS_KEY, JSON.stringify(diskData));
+    const clean = sanitizeStore(diskData, seed);
+    localStorage.setItem(LS_KEY, JSON.stringify(clean));
     return {
-      store: { ...seed, ...diskData, appointments: diskData.appointments ?? [] },
+      store: clean,
       status: {
         mode: 'disk-api',
         linkedFileName: 'data/clinic-store.json + data/appointments.json',
-        lastSavedAt: diskData.updatedAt ?? null,
+        lastSavedAt: clean.updatedAt ?? null,
         supportsFilePicker: supportsFileSystemAccess(),
       },
     };
@@ -174,13 +213,14 @@ export async function loadInitialStore(): Promise<{
         const text = await file.text();
         const parsed = JSON.parse(text) as ClinicDataStore;
         if (parsed && parsed.config) {
-          localStorage.setItem(LS_KEY, JSON.stringify(parsed));
+          const clean = sanitizeStore(parsed, seed);
+          localStorage.setItem(LS_KEY, JSON.stringify(clean));
           return {
-            store: { ...seed, ...parsed, appointments: parsed.appointments ?? [] },
+            store: clean,
             status: {
               mode: 'local-file-handle',
               linkedFileName: cachedFileHandle.name,
-              lastSavedAt: parsed.updatedAt ?? null,
+              lastSavedAt: clean.updatedAt ?? null,
               supportsFilePicker: supportsFileSystemAccess(),
             },
           };
@@ -197,11 +237,20 @@ export async function loadInitialStore(): Promise<{
     try {
       const parsed = JSON.parse(raw) as ClinicDataStore;
       if (parsed && parsed.config) {
-        const merged: ClinicDataStore = {
-          ...seed,
-          ...parsed,
-          appointments: Array.isArray(parsed.appointments) ? parsed.appointments : [],
-        };
+        const merged = sanitizeStore(parsed, seed);
+        if (parsed.version !== seed.version) {
+          merged.services = seed.services;
+          merged.config = {
+            ...seed.config,
+            phones: parsed.config.phones || seed.config.phones,
+            whatsappNumbers:
+              parsed.config.whatsappNumbers || seed.config.whatsappNumbers,
+            email: parsed.config.email || seed.config.email,
+            adminPin: parsed.config.adminPin || seed.config.adminPin,
+            socialLinks: merged.config.socialLinks,
+          };
+          localStorage.setItem(LS_KEY, JSON.stringify(merged));
+        }
         if (viteDiskApiAvailable) {
           void tryWriteToViteDiskApi(merged);
         }
@@ -331,15 +380,16 @@ export async function openAndLinkLocalJsonFile(): Promise<{
   if (!parsed || !parsed.config || !Array.isArray(parsed.appointments)) {
     throw new Error('Invalid Healton Clinic JSON file format.');
   }
+  const clean = sanitizeStore(parsed);
   cachedFileHandle = handle;
   await saveFileHandleToIdb(handle);
-  localStorage.setItem(LS_KEY, JSON.stringify(parsed));
+  localStorage.setItem(LS_KEY, JSON.stringify(clean));
   return {
-    store: parsed,
+    store: clean,
     status: {
       mode: 'local-file-handle',
       linkedFileName: handle.name,
-      lastSavedAt: parsed.updatedAt ?? new Date().toISOString(),
+      lastSavedAt: clean.updatedAt ?? new Date().toISOString(),
       supportsFilePicker: true,
     },
   };

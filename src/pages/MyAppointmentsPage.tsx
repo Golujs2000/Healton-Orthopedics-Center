@@ -40,19 +40,19 @@ export function MyAppointmentsPage() {
     <div className="min-h-[82vh] bg-[#F8FAFC] pb-16">
       <SeoHead page="my-appointments" />
 
-      <div className="bg-hero-aurora border-b border-slate-200/80 py-10 sm:py-12">
+      <div className="border-b border-slate-200 bg-[#0B2545] py-10 text-white sm:py-12">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3 py-1 text-xs font-bold text-sky-700">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-300">
               <Ticket className="h-3.5 w-3.5" />
-              {lang === 'hi' ? 'ओपीडी टोकन रिकॉर्ड' : 'Saved OPD Tokens'}
+              {lang === 'hi' ? 'OPD टोकन रिकॉर्ड' : 'Saved OPD Tokens'}
             </span>
-            <h1 className="mt-2 font-display text-2xl font-extrabold text-slate-900 sm:text-4xl">
+            <h1 className="mt-1.5 font-display text-2xl font-extrabold sm:text-3xl">
               {lang === 'hi'
                 ? 'मेरी बुकिंग एवं टोकन पर्ची'
                 : 'My Bookings & Token Passes'}
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-slate-300">
               {lang === 'hi'
                 ? 'इस डिवाइस के लोकल फाइल स्टोर में सुरक्षित बुकिंग सूची'
                 : 'Stored locally on your device for instant printing or WhatsApp follow-up'}
@@ -60,7 +60,7 @@ export function MyAppointmentsPage() {
           </div>
           <Link
             to={localizedPath('/book-appointment')}
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-xs hover:bg-emerald-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#0B6E69] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#095854]"
           >
             <CalendarCheck className="h-4 w-4" />
             {lang === 'hi' ? 'नई बुकिंग करें' : 'Book New Token'}
@@ -122,7 +122,7 @@ export function MyAppointmentsPage() {
                   <div className="mt-2 font-display text-lg font-extrabold text-slate-900">
                     {apt.patientName}{' '}
                     <span className="text-sm font-medium text-slate-500">
-                      ({apt.age}y / {apt.gender}) • +91 {apt.phone}
+                      {apt.age && apt.age !== '-' ? `(${apt.age}y / ${apt.gender}) • ` : ''}+91 {apt.phone}
                     </span>
                   </div>
                   <div className="mt-1 text-sm font-bold text-sky-700">

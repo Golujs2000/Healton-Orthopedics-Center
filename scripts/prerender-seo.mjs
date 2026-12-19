@@ -19,9 +19,9 @@ const routes = [
     enPath: '/',
     hiPath: '/hi',
     title:
-      'Healton Orthopedics Center | Bone, Spine, Obs & Gynae, Pediatrics, Medicine & Urology — Manigachhi, Bihar',
+      'Healton Orthopedics Center | Orthopaedics, Spine, Trauma & Multi-Speciality Hospital — Manigachhi, Darbhanga',
     description:
-      'Healton Orthopedics Center & Super Speciality Polyclinic (Dr. Pawan Kumar, MBBS, MS Ortho) at Mithila Chowk, Opp. Saraswati Vidya Mandir, Manigachhi, Bihar 847422. Orthopedics, Trauma, Obs & Gynae, Pediatrics, General Medicine, Urology, Physiotherapy, Digital X-Ray & Dr. Lal PathLabs.',
+      'Healton Orthopedics Center (Dr. Pawan Kumar, MBBS, MS Orthopaedics) at Mithila Chowk, Opp. Saraswati Vidya Mandir, Manigachhi, Darbhanga, Bihar 847422. Orthopaedics, Spine & Disc Care, Fracture/Trauma, Physiotherapy, Obs & Gynae, Paediatrics, General Medicine, Digital X-Ray, ECG, USG & Authorised Dr. Lal PathLabs.',
     isHindi: false,
   },
   {
@@ -30,9 +30,9 @@ const routes = [
     enPath: '/',
     hiPath: '/hi',
     title:
-      'हिल्टन ऑर्थोपेडिक्स सेंटर | हड्डी, नस, स्त्री व प्रसूति, बाल रोग, मेडिसिन एवं यूरोलॉजी — मनीगाछी, बिहार',
+      'हिल्टन ऑर्थोपेडिक्स सेंटर | हड्डी, रीढ़ (Spine), फ्रैक्चर एवं मल्टी-स्पेशियलिटी हॉस्पिटल — मनीगाछी, दरभंगा',
     description:
-      'हिल्टन ऑर्थोपेडिक्स सेंटर एवं सुपर स्पेशियलिटी पॉलीक्लिनिक (डॉ० पवन कुमार, MBBS, MS ऑर्थोपेडिक) — मिथिला चौक, सरस्वती विद्या मंदिर के सामने, मनीगाछी, बिहार 847422। हड्डी, नस, स्त्री व प्रसूति, बाल रोग, जेनरल मेडिसिन, यूरोलॉजी, फिजियोथेरेपी, एक्स-रे एवं डॉ लाल पैथलैब्स सुविधा।',
+      'हिल्टन ऑर्थोपेडिक्स सेंटर (डॉ० पवन कुमार, MBBS, MS ऑर्थोपेडिक्स) — मिथिला चौक, सरस्वती विद्या मंदिर के सामने, मनीगाछी, दरभंगा, बिहार 847422। हड्डी, जोड़, रीढ़ (Spine), फ्रैक्चर, फिजियोथेरेपी, स्त्री व प्रसूति रोग, बाल रोग, मेडिसिन, डिजिटल X-Ray व Dr. Lal PathLabs सुविधा।',
     isHindi: true,
   },
   {
@@ -40,9 +40,10 @@ const routes = [
     lang: 'en-IN',
     enPath: '/about',
     hiPath: '/hi/about',
-    title: 'About Us | Healton Orthopedics Center & Dr. Pawan Kumar — Manigachhi, Bihar',
+    title:
+      'About Us | Healton Orthopedics Center & Dr. Pawan Kumar — Manigachhi, Darbhanga',
     description:
-      'Learn about Healton Orthopedics Center & Super Speciality Polyclinic led by Dr. Pawan Kumar (MBBS, MS Ortho) at Mithila Chowk, Manigachhi, Bihar.',
+      'Learn about Healton Orthopedics Center led by Dr. Pawan Kumar (MBBS, MS Orthopaedics) at Mithila Chowk, Manigachhi, Darbhanga, Bihar.',
     isHindi: false,
   },
   {
@@ -50,9 +51,10 @@ const routes = [
     lang: 'hi-IN',
     enPath: '/about',
     hiPath: '/hi/about',
-    title: 'हमारे बारे में | हिल्टन ऑर्थोपेडिक्स सेंटर एवं डॉ० पवन कुमार — मनीगाछी, बिहार',
+    title:
+      'अस्पताल परिचय | हिल्टन ऑर्थोपेडिक्स सेंटर एवं डॉ० पवन कुमार — मनीगाछी, दरभंगा',
     description:
-      'डॉ० पवन कुमार (MBBS, MS ऑर्थोपेडिक) के नेतृत्व में हिल्टन ऑर्थोपेडिक्स सेंटर एवं सुपर स्पेशियलिटी पॉलीक्लिनिक, मनीगाछी, बिहार के बारे में जानें।',
+      'डॉ० पवन कुमार (MBBS, MS ऑर्थोपेडिक्स) के नेतृत्व में हिल्टन ऑर्थोपेडिक्स सेंटर एवं मल्टी-स्पेशियलिटी हॉस्पिटल, मनीगाछी, दरभंगा के बारे में जानें।',
     isHindi: true,
   },
   {
@@ -60,9 +62,10 @@ const routes = [
     lang: 'en-IN',
     enPath: '/contact',
     hiPath: '/hi/contact',
-    title: 'Contact & Directions | Healton Orthopedics Center — Mithila Chowk, Manigachhi',
+    title:
+      'Contact & Directions | Healton Orthopedics Center — Mithila Chowk, Manigachhi',
     description:
-      'Address: Mithila Chowk, Opp. Saraswati Vidya Mandir, Manigachhi, Bihar 847422. Call +91 9325801907 / 9661772013 or email healtonhealthcare@gmail.com.',
+      'Address: Mithila Chowk, Opp. Saraswati Vidya Mandir, Manigachhi, Darbhanga, Bihar 847422. Call +91 9325801907 / 9661772013 or email healtonhealthcare@gmail.com.',
     isHindi: false,
   },
   {
@@ -70,9 +73,10 @@ const routes = [
     lang: 'hi-IN',
     enPath: '/contact',
     hiPath: '/hi/contact',
-    title: 'संपर्क एवं पता | हिल्टन ऑर्थोपेडिक्स सेंटर — मिथिला चौक, मनीगाछी',
+    title:
+      'संपर्क एवं पता | हिल्टन ऑर्थोपेडिक्स सेंटर — मिथिला चौक, मनीगाछी',
     description:
-      'पता: मिथिला चौक, सरस्वती विद्या मंदिर के सामने, मनीगाछी, बिहार 847422। फोन: 9325801907 / 9661772013, ईमेल: healtonhealthcare@gmail.com।',
+      'पता: मिथिला चौक, सरस्वती विद्या मंदिर के सामने, मनीगाछी, दरभंगा, बिहार 847422। फोन: 9325801907 / 9661772013, ईमेल: healtonhealthcare@gmail.com।',
     isHindi: true,
   },
   {
@@ -80,9 +84,10 @@ const routes = [
     lang: 'en-IN',
     enPath: '/book-appointment',
     hiPath: '/hi/book-appointment',
-    title: 'Book WhatsApp Appointment | Healton Orthopedics Center — Manigachhi',
+    title:
+      'Book OPD Appointment | Healton Orthopedics Center — Manigachhi, Darbhanga',
     description:
-      'Book an instant OPD or diagnostic appointment via WhatsApp at Healton Orthopedics Center, Mithila Chowk, Manigachhi, Bihar 847422.',
+      'Book an instant OPD or diagnostic appointment via WhatsApp at Healton Orthopedics Center, Mithila Chowk, Manigachhi, Darbhanga, Bihar 847422.',
     isHindi: false,
   },
   {
@@ -90,9 +95,10 @@ const routes = [
     lang: 'hi-IN',
     enPath: '/book-appointment',
     hiPath: '/hi/book-appointment',
-    title: 'व्हाट्सएप परामर्श बुक करें | हिल्टन ऑर्थोपेडिक्स सेंटर — मनीगाछी',
+    title:
+      'OPD अपॉइंटमेंट बुक करें | हिल्टन ऑर्थोपेडिक्स सेंटर — मनीगाछी, दरभंगा',
     description:
-      'हिल्टन ऑर्थोपेडिक्स सेंटर, मिथिला चौक, मनीगाछी (बिहार 847422) में व्हाट्सएप द्वारा तुरंत ओपीडी व जाँच परामर्श बुक करें।',
+      'हिल्टन ऑर्थोपेडिक्स सेंटर, मिथिला चौक, मनीगाछी (दरभंगा, बिहार 847422) में व्हाट्सएप द्वारा तुरंत OPD व जाँच समय बुक करें।',
     isHindi: true,
   },
   {
@@ -112,7 +118,7 @@ const routes = [
     hiPath: '/hi/my-appointments',
     title: 'मेरी बुकिंग एवं टोकन पर्ची | हिल्टन ऑर्थोपेडिक्स सेंटर',
     description:
-      'हिल्टन ऑर्थोपेडिक्स सेंटर में बुक की गई अपनी परामर्श टोकन पर्ची देखें और प्रिंट करें।',
+      'हिल्टन ऑर्थोपेडिक्स सेंटर में बुक की गई अपनी OPD टोकन पर्ची देखें और प्रिंट करें।',
     isHindi: true,
   },
 ];
@@ -123,12 +129,16 @@ for (const r of routes) {
     '@context': 'https://schema.org',
     '@type': 'MedicalClinic',
     name: r.isHindi
-      ? 'हिल्टन ऑर्थोपेडिक्स सेंटर (हिल्टन ऑर्थो क्लिनिक)'
+      ? 'हिल्टन ऑर्थोपेडिक्स सेंटर'
       : 'Healton Orthopedics Center',
     description: r.description,
     url: canonicalUrl,
     telephone: ['+91-9325801907', '+91-9661772013'],
     email: 'healtonhealthcare@gmail.com',
+    sameAs: [
+      'https://www.facebook.com/profile.php?id=61597988901064',
+      'https://www.instagram.com/healtonhospital/',
+    ],
     address: {
       '@type': 'PostalAddress',
       streetAddress: r.isHindi
@@ -141,12 +151,11 @@ for (const r of routes) {
     },
     medicalSpecialty: [
       'Orthopedic',
+      'Physiotherapy',
       'Obstetrics',
       'Gynecology',
       'Pediatric',
       'GeneralMedicine',
-      'Urology',
-      'Physiotherapy',
     ],
   };
 

@@ -2,12 +2,10 @@ import { useEffect, useState } from 'react';
 import {
   Calendar,
   CheckCircle2,
+  ChevronDown,
   MessageCircle,
-  Moon,
   Phone,
   ShieldCheck,
-  Sun,
-  Sunrise,
   User,
 } from 'lucide-react';
 import { useClinicStore } from '../../context/ClinicStoreContext';
@@ -18,6 +16,7 @@ import { AppointmentSlipModal } from './AppointmentSlipModal';
 
 interface BookingFormProps {
   initialDepartmentId?: string;
+  initialSymptom?: string;
 }
 
 const TIME_SLOTS: {
@@ -25,59 +24,50 @@ const TIME_SLOTS: {
   titleEn: string;
   titleHi: string;
   sub: string;
-  icon: React.ComponentType<{ className?: string }>;
 }[] = [
   {
     value: 'Morning (9:00 AM - 1:00 PM)',
     titleEn: 'Morning',
     titleHi: 'सुबह',
-    sub: '9:00 AM – 1:00 PM',
-    icon: Sunrise,
+    sub: '9 AM – 1 PM',
   },
   {
     value: 'Afternoon (1:00 PM - 5:00 PM)',
     titleEn: 'Afternoon',
     titleHi: 'दोपहर',
-    sub: '1:00 PM – 5:00 PM',
-    icon: Sun,
+    sub: '1 PM – 5 PM',
   },
   {
     value: 'Evening (5:00 PM - 8:00 PM)',
     titleEn: 'Evening',
     titleHi: 'शाम',
-    sub: '5:00 PM – 8:00 PM',
-    icon: Moon,
+    sub: '5 PM – 8 PM',
   },
 ];
 
-const VISIT_TYPES: { value: VisitType; labelEn: string; labelHi: string }[] = [
-  { value: 'New Consultation', labelEn: 'New Consultation', labelHi: 'नया परामर्श' },
-  { value: 'Follow-up', labelEn: 'Follow-Up Visit', labelHi: 'फॉलो-अप जाँच' },
-  { value: 'Lab / X-Ray Test', labelEn: 'X-Ray / Lab Test', labelHi: 'एक्स-रे / लैब जाँच' },
-  { value: 'Physiotherapy', labelEn: 'Physiotherapy', labelHi: 'फिजियोथेरेपी' },
-];
-
-export function BookingForm({ initialDepartmentId }: BookingFormProps) {
+export function BookingForm({ initialDepartmentId, initialSymptom }: BookingFormProps) {
   const { store, addAppointment } = useClinicStore();
   const { lang, t } = useLanguage();
 
   const today = new Date().toISOString().slice(0, 10);
-  const activeServices = store?.services.filter((s) => s.active) ?? [];
+  const activeServices =
+    store?.services.filter((s) => s.active && s.id.toLowerCase() !== 'urology') ?? [];
 
   const [patientName, setPatientName] = useState('');
   const [phone, setPhone] = useState('');
-  const [age, setAge] = useState('');
-  const [gender, setGender] = useState<'Male' | 'Female' | 'Other'>('Male');
   const [departmentId, setDepartmentId] = useState(
     initialDepartmentId || activeServices[0]?.id || 'orthopedics-spine'
   );
   const [preferredDate, setPreferredDate] = useState(today);
   const [timeSlot, setTimeSlot] = useState<TimeSlot>(TIME_SLOTS[0].value);
+
+  // Optional details kept tucked away for a faster, simpler booking experience
+  const [showMore, setShowMore] = useState(Boolean(initialSymptom));
+  const [age, setAge] = useState('');
+  const [gender, setGender] = useState<'Male' | 'Female' | 'Other'>('Male');
   const [visitType, setVisitType] = useState<VisitType>('New Consultation');
-  const [symptoms, setSymptoms] = useState('');
-  const [whatsappTarget, setWhatsappTarget] = useState(
-    store?.config.whatsappNumbers[0] || '9325801907'
-  );
+  const [symptoms, setSymptoms] = useState(initialSymptom || '');
+
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [createdApt, setCreatedApt] = useState<Appointment | null>(null);
@@ -88,6 +78,13 @@ export function BookingForm({ initialDepartmentId }: BookingFormProps) {
     }
   }, [initialDepartmentId]);
 
+  useEffect(() => {
+    if (initialSymptom) {
+      setSymptoms(initialSymptom);
+      setShowMore(true);
+    }
+  }, [initialSymptom]);
+
   if (!store) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -96,19 +93,19 @@ export function BookingForm({ initialDepartmentId }: BookingFormProps) {
 
     const cleanPhone = phone.replace(/\D/g, '');
     if (!patientName.trim()) {
-      setError(lang === 'hi' ? 'कृपया मरीज का नाम दर्ज करें।' : 'Please enter patient name.');
+      setError(lang === 'hi' ? 'कृपया मरीज का नाम लिखें।' : 'Please enter patient name.');
       return;
     }
     if (cleanPhone.length !== 10) {
       setError(
         lang === 'hi'
-          ? 'कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।'
+          ? 'कृपया 10 अंकों का सही मोबाइल नंबर लिखें।'
           : 'Please enter a valid 10-digit mobile number.'
       );
       return;
     }
-    if (!age.trim() || Number(age) <= 0 || Number(age) > 120) {
-      setError(lang === 'hi' ? 'कृपया सही उम्र दर्ज करें।' : 'Please enter a valid age.');
+    if (age.trim() && (Number(age) <= 0 || Number(age) > 120)) {
+      setError(lang === 'hi' ? 'कृपया सही उम्र लिखें।' : 'Please enter a valid age.');
       return;
     }
 
@@ -120,7 +117,7 @@ export function BookingForm({ initialDepartmentId }: BookingFormProps) {
       const saved = await addAppointment({
         patientName,
         phone: cleanPhone,
-        age,
+        age: age.trim() || '-',
         gender,
         departmentId: selectedDept?.id || departmentId,
         departmentName: selectedDept ? t(selectedDept.name) : departmentId,
@@ -128,7 +125,7 @@ export function BookingForm({ initialDepartmentId }: BookingFormProps) {
         timeSlot,
         visitType,
         symptoms,
-        whatsappTarget,
+        whatsappTarget: store.config.whatsappNumbers[0] || '9325801907',
         source: 'Web-WhatsApp',
       });
 
@@ -140,10 +137,11 @@ export function BookingForm({ initialDepartmentId }: BookingFormProps) {
       setPhone('');
       setAge('');
       setSymptoms('');
+      setShowMore(false);
     } catch {
       setError(
         lang === 'hi'
-          ? 'परामर्श बुकिंग सेव करने में समस्या आई। पुनः प्रयास करें।'
+          ? 'बुकिंग सेव करने में समस्या आई। कृपया दोबारा प्रयास करें।'
           : 'Could not save booking. Please try again.'
       );
     } finally {
@@ -155,86 +153,60 @@ export function BookingForm({ initialDepartmentId }: BookingFormProps) {
     <>
       <form
         onSubmit={handleSubmit}
-        className="shadow-soft-xl overflow-hidden rounded-3xl border border-slate-200/90 bg-white"
+        className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-hospital-sm"
       >
-        {/* Soft Medical Header Band */}
-        <div className="border-b border-slate-100 bg-gradient-to-r from-sky-50 via-white to-teal-50/70 px-6 py-5 sm:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        {/* Clean Institutional Header */}
+        <div className="border-b border-slate-200 bg-[#0B2545] px-6 py-4 text-white">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700">
-                <ShieldCheck className="h-4 w-4 text-teal-600" />
-                {lang === 'hi' ? 'ओपीडी एवं जाँच टोकन डेस्क' : 'Instant OPD Token Desk'}
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-300">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                {lang === 'hi' ? 'सरल OPD बुकिंग' : 'Quick OPD Booking'}
               </div>
-              <h3 className="mt-1 font-display text-xl font-extrabold text-slate-900 sm:text-2xl">
+              <h3 className="mt-0.5 font-display text-lg font-extrabold">
                 {lang === 'hi'
-                  ? 'व्हाट्सएप परामर्श बुकिंग फॉर्म'
-                  : 'Book Your Consultation & OPD Token'}
+                  ? 'डॉक्टर से दिखाने का समय बुक करें'
+                  : 'Book Your Appointment'}
               </h3>
             </div>
-            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-              {lang === 'hi' ? 'निःशुल्क ऑनलाइन टोकन' : 'Zero Booking Fee'}
+            <span className="rounded bg-[#0B6E69] px-2.5 py-1 text-[11px] font-bold text-white">
+              {lang === 'hi' ? 'निःशुल्क टोकन' : 'No Booking Fee'}
             </span>
           </div>
         </div>
 
-        <div className="p-6 sm:p-8">
+        <div className="p-5 sm:p-6">
           {error && (
-            <div className="mb-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+            <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700 sm:text-sm">
               {error}
             </div>
           )}
 
-          {/* Visit Type Interactive Pills */}
-          <div className="mb-5">
-            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-slate-500">
-              {lang === 'hi' ? 'परामर्श / जाँच का प्रकार' : '1. Select Visit Type'}
-            </label>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {VISIT_TYPES.map((vt) => {
-                const active = visitType === vt.value;
-                return (
-                  <button
-                    key={vt.value}
-                    type="button"
-                    onClick={() => setVisitType(vt.value)}
-                    className={`rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
-                      active
-                        ? 'border-sky-600 bg-sky-600 text-white shadow-xs'
-                        : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:border-sky-300 hover:bg-white'
-                    }`}
-                  >
-                    {lang === 'hi' ? vt.labelHi : vt.labelEn}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Patient Details Grid */}
+          {/* Core 4 Essential Fields */}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
-                {lang === 'hi' ? 'मरीज का पूरा नाम *' : 'Patient Full Name *'}
+              <label className="mb-1 block text-xs font-bold text-slate-700">
+                {lang === 'hi' ? 'मरीज का नाम *' : 'Patient Name *'}
               </label>
               <div className="relative">
-                <User className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-slate-400" />
+                <User className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-slate-400" />
                 <input
                   type="text"
                   required
                   value={patientName}
                   onChange={(e) => setPatientName(e.target.value)}
-                  placeholder={lang === 'hi' ? 'उदा. रमेश कुमार' : 'e.g. Ramesh Kumar'}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/40 py-2.5 pr-3.5 pl-10 text-sm font-medium text-slate-900 transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 focus:outline-none"
+                  placeholder={lang === 'hi' ? 'जैसे: रमेश कुमार' : 'e.g. Ramesh Kumar'}
+                  className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-3 pl-9 text-sm font-medium text-slate-900 focus:border-[#0E5A8A] focus:ring-2 focus:ring-sky-100 focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
-                {lang === 'hi' ? 'मोबाइल / व्हाट्सएप नंबर *' : 'Mobile / WhatsApp Number *'}
+              <label className="mb-1 block text-xs font-bold text-slate-700">
+                {lang === 'hi' ? 'मोबाइल नंबर *' : 'Mobile Number *'}
               </label>
               <div className="relative">
-                <Phone className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-slate-400" />
+                <Phone className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-slate-400" />
                 <input
                   type="tel"
                   required
@@ -243,60 +215,20 @@ export function BookingForm({ initialDepartmentId }: BookingFormProps) {
                   onChange={(e) =>
                     setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))
                   }
-                  placeholder="10-digit mobile number"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/40 py-2.5 pr-3.5 pl-10 text-sm font-medium text-slate-900 transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 focus:outline-none"
+                  placeholder={lang === 'hi' ? '10 अंकों का नंबर' : '10-digit number'}
+                  className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-3 pl-9 text-sm font-medium text-slate-900 tabular-nums focus:border-[#0E5A8A] focus:ring-2 focus:ring-sky-100 focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
-                {lang === 'hi' ? 'उम्र एवं लिंग *' : 'Age & Gender *'}
-              </label>
-              <div className="flex gap-2">
-                <input
-                  type="number"
-                  required
-                  min={1}
-                  max={120}
-                  value={age}
-                  onChange={(e) => setAge(e.target.value)}
-                  placeholder={lang === 'hi' ? 'उम्र' : 'Age'}
-                  className="w-24 rounded-xl border border-slate-300 bg-slate-50/40 px-3 py-2.5 text-sm font-medium text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
-                />
-                <div className="grid flex-1 grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
-                  {(['Male', 'Female', 'Other'] as const).map((g) => (
-                    <button
-                      key={g}
-                      type="button"
-                      onClick={() => setGender(g)}
-                      className={`rounded-lg py-1.5 text-xs font-bold transition ${
-                        gender === g
-                          ? 'bg-white text-sky-700 shadow-2xs ring-1 ring-slate-200'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      {lang === 'hi'
-                        ? g === 'Male'
-                          ? 'पुरुष'
-                          : g === 'Female'
-                          ? 'महिला'
-                          : 'अन्य'
-                        : g}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
-                {lang === 'hi' ? 'विभाग / सेवा चुनें *' : 'Department / Specialty *'}
+              <label className="mb-1 block text-xs font-bold text-slate-700">
+                {lang === 'hi' ? 'विभाग / सेवा *' : 'Department / Service *'}
               </label>
               <select
                 value={departmentId}
                 onChange={(e) => setDepartmentId(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-slate-50/40 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#0E5A8A] focus:ring-2 focus:ring-sky-100 focus:outline-none"
               >
                 {activeServices.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -307,76 +239,51 @@ export function BookingForm({ initialDepartmentId }: BookingFormProps) {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
-                {lang === 'hi' ? 'पसंदीदा तिथि *' : 'Preferred Date *'}
+              <label className="mb-1 block text-xs font-bold text-slate-700">
+                {lang === 'hi' ? 'तारीख *' : 'Preferred Date *'}
               </label>
               <div className="relative">
-                <Calendar className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-slate-400" />
+                <Calendar className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-slate-400" />
                 <input
                   type="date"
                   required
                   min={today}
                   value={preferredDate}
                   onChange={(e) => setPreferredDate(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/40 py-2.5 pr-3.5 pl-10 text-sm font-medium text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-3 pl-9 text-sm font-medium text-slate-900 focus:border-[#0E5A8A] focus:outline-none"
                 />
               </div>
             </div>
-
-            <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
-                {lang === 'hi' ? 'क्लिनिक व्हाट्सएप डेस्क' : 'Clinic WhatsApp Desk'}
-              </label>
-              <select
-                value={whatsappTarget}
-                onChange={(e) => setWhatsappTarget(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-slate-50/40 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
-              >
-                {store.config.whatsappNumbers.map((num, i) => (
-                  <option key={num} value={num}>
-                    +91 {num} {i === 0 ? '(Primary Desk)' : '(Helpline 2)'}
-                  </option>
-                ))}
-              </select>
-            </div>
           </div>
 
-          {/* Interactive Time Slot Cards */}
-          <div className="mt-5">
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-700">
-              {lang === 'hi' ? 'पसंदीदा समय चुनें *' : 'Preferred Time Slot *'}
+          {/* Compact Time Slot Toggle */}
+          <div className="mt-4">
+            <label className="mb-1.5 block text-xs font-bold text-slate-700">
+              {lang === 'hi' ? 'समय चुनें *' : 'Preferred Time *'}
             </label>
-            <div className="grid gap-2.5 sm:grid-cols-3">
+            <div className="grid grid-cols-3 gap-2">
               {TIME_SLOTS.map((slot) => {
-                const Icon = slot.icon;
                 const active = timeSlot === slot.value;
                 return (
                   <button
                     key={slot.value}
                     type="button"
                     onClick={() => setTimeSlot(slot.value)}
-                    className={`flex items-center gap-3 rounded-2xl border p-3 text-left transition ${
+                    className={`rounded-lg border px-2.5 py-2.5 text-center transition ${
                       active
-                        ? 'border-sky-600 bg-sky-50/80 ring-2 ring-sky-100'
-                        : 'border-slate-200 bg-white hover:border-sky-300'
+                        ? 'border-[#0B6E69] bg-[#0B6E69] text-white'
+                        : 'border-slate-300 bg-white text-slate-800 hover:border-[#0B2545]'
                     }`}
                   >
+                    <div className="text-xs font-bold">
+                      {lang === 'hi' ? slot.titleHi : slot.titleEn}
+                    </div>
                     <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                        active
-                          ? 'bg-sky-600 text-white'
-                          : 'bg-slate-100 text-slate-600'
+                      className={`mt-0.5 text-[10px] sm:text-[11px] ${
+                        active ? 'text-teal-100' : 'text-slate-500'
                       }`}
                     >
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-extrabold text-slate-900">
-                        {lang === 'hi' ? slot.titleHi : slot.titleEn}
-                      </div>
-                      <div className="text-[11px] font-medium text-slate-500">
-                        {slot.sub}
-                      </div>
+                      {slot.sub}
                     </div>
                   </button>
                 );
@@ -384,47 +291,124 @@ export function BookingForm({ initialDepartmentId }: BookingFormProps) {
             </div>
           </div>
 
-          {/* Symptoms */}
+          {/* Collapsible Optional Details */}
           <div className="mt-4">
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
-              {lang === 'hi' ? 'समस्या / लक्षण (वैकल्पिक)' : 'Symptoms or Notes (Optional)'}
-            </label>
-            <textarea
-              rows={2}
-              value={symptoms}
-              onChange={(e) => setSymptoms(e.target.value)}
-              placeholder={
-                lang === 'hi'
-                  ? 'जैसे: घुटने में दर्द, फ्रैक्चर, गर्भावस्था जाँच, बुखार, पथरी या ब्लड टेस्ट...'
-                  : 'e.g. Knee pain, fracture plaster, pregnancy ANC checkup, child fever, kidney stone, or blood test...'
-              }
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/40 px-3.5 py-2.5 text-sm text-slate-900 focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100 focus:outline-none"
-            />
+            <button
+              type="button"
+              onClick={() => setShowMore((v) => !v)}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E5A8A] hover:underline"
+            >
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${showMore ? 'rotate-180' : ''}`}
+              />
+              {showMore
+                ? lang === 'hi'
+                  ? 'अतिरिक्त जानकारी छुपाएँ'
+                  : 'Hide optional details'
+                : lang === 'hi'
+                ? 'उम्र, लिंग या समस्या लिखें (वैकल्पिक)'
+                : 'Add age, gender or symptoms (optional)'}
+            </button>
+
+            {showMore && (
+              <div className="mt-3 grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1 block text-[11px] font-bold text-slate-600">
+                    {lang === 'hi' ? 'उम्र' : 'Age'}
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={120}
+                    value={age}
+                    onChange={(e) => setAge(e.target.value)}
+                    placeholder={lang === 'hi' ? 'उम्र (वर्ष)' : 'Years'}
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#0E5A8A] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-[11px] font-bold text-slate-600">
+                    {lang === 'hi' ? 'लिंग' : 'Gender'}
+                  </label>
+                  <select
+                    value={gender}
+                    onChange={(e) => setGender(e.target.value as 'Male' | 'Female' | 'Other')}
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#0E5A8A] focus:outline-none"
+                  >
+                    <option value="Male">{lang === 'hi' ? 'पुरुष' : 'Male'}</option>
+                    <option value="Female">{lang === 'hi' ? 'महिला' : 'Female'}</option>
+                    <option value="Other">{lang === 'hi' ? 'अन्य' : 'Other'}</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-[11px] font-bold text-slate-600">
+                    {lang === 'hi' ? 'विजिट प्रकार' : 'Visit Type'}
+                  </label>
+                  <select
+                    value={visitType}
+                    onChange={(e) => setVisitType(e.target.value as VisitType)}
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#0E5A8A] focus:outline-none"
+                  >
+                    <option value="New Consultation">
+                      {lang === 'hi' ? 'नया परामर्श' : 'New Consultation'}
+                    </option>
+                    <option value="Follow-up">
+                      {lang === 'hi' ? 'फॉलो-अप जाँच' : 'Follow-up'}
+                    </option>
+                    <option value="Lab / X-Ray Test">
+                      {lang === 'hi' ? 'X-Ray / लैब जाँच' : 'X-Ray / Lab Test'}
+                    </option>
+                    <option value="Physiotherapy">
+                      {lang === 'hi' ? 'फिजियोथेरेपी' : 'Physiotherapy'}
+                    </option>
+                  </select>
+                </div>
+
+                <div className="sm:col-span-3">
+                  <label className="mb-1 block text-[11px] font-bold text-slate-600">
+                    {lang === 'hi' ? 'समस्या / लक्षण' : 'Symptoms / Note'}
+                  </label>
+                  <input
+                    type="text"
+                    value={symptoms}
+                    onChange={(e) => setSymptoms(e.target.value)}
+                    placeholder={
+                      lang === 'hi'
+                        ? 'जैसे: कमर दर्द, स्लिप डिस्क, घुटने का दर्द, बुखार...'
+                        : 'e.g. Back pain, slip disc, knee arthritis, fever...'
+                    }
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#0E5A8A] focus:outline-none"
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Submit Footer */}
-          <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-5 sm:flex-row">
-            <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-600" />
+          {/* Submit */}
+          <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-4 sm:flex-row">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-slate-600">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0B6E69]" />
               <span>
                 {lang === 'hi'
-                  ? 'लोकल फाइल में टोकन सुरक्षित + प्रिंटेबल पर्ची तुरंत'
-                  : 'Instant OPD Token Slip + Direct WhatsApp Confirmation'}
+                  ? 'टोकन पर्ची तुरंत + WhatsApp कन्फर्मेशन'
+                  : 'Instant token slip + WhatsApp confirmation'}
               </span>
             </div>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 px-7 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:-translate-y-0.5 hover:from-emerald-700 hover:to-green-700 hover:shadow-lg disabled:opacity-60 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#15803D] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#166534] disabled:opacity-60 sm:w-auto"
             >
-              <MessageCircle className="h-5 w-5" />
+              <MessageCircle className="h-4 w-4" />
               {submitting
                 ? lang === 'hi'
-                  ? 'सुरक्षित हो रहा है...'
-                  : 'Generating Token...'
+                  ? 'बुक हो रहा है...'
+                  : 'Booking...'
                 : lang === 'hi'
-                ? 'टोकन सेव करें व व्हाट्सएप खोलें'
-                : 'Generate Token & Send on WhatsApp'}
+                ? 'टोकन बुक करें (WhatsApp)'
+                : 'Book on WhatsApp'}
             </button>
           </div>
         </div>

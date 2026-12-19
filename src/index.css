@@ -2,77 +2,85 @@
 
 :root {
   color-scheme: light;
-  --bg-page: #f8fafc;
+  --hospital-navy: #0b2545;
+  --hospital-navy-deep: #081b33;
+  --hospital-blue: #0e5a8a;
+  --hospital-teal: #0b6e69;
+  --hospital-emergency: #b91c1c;
+  --bg-page: #f4f6f8;
   --bg-surface: #ffffff;
+  --border-subtle: #e2e8f0;
   --text-primary: #0f172a;
   --text-secondary: #334155;
-  --brand-primary: #0284c7;
-  --brand-deep: #0369a1;
-  --brand-teal: #0d9488;
 }
 
 html {
   color-scheme: light only;
   scroll-behavior: smooth;
-  background-color: #f8fafc;
+  background-color: #f4f6f8;
   color: #0f172a;
 }
 
 body {
   font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: #f8fafc;
+  background-color: #f4f6f8;
   color: #0f172a;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, .font-display {
-  font-family: 'Outfit', 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-  letter-spacing: -0.02em;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.015em;
 }
 
-/* Luminous light medical patterns & surfaces */
-.bg-medical-grid {
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(2, 132, 199, 0.10) 1px, transparent 0);
-  background-size: 24px 24px;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.bg-hero-aurora {
-  background:
-    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(186, 230, 253, 0.55) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 55% at 88% 18%, rgba(153, 246, 228, 0.45) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 50% 95%, rgba(254, 243, 199, 0.40) 0%, transparent 65%),
-    linear-gradient(180deg, #f0f9ff 0%, #ffffff 55%, #f8fafc 100%);
+/* Ensure crisp pointer cursor on all interactive controls (Tailwind v4 resets button cursor to default) */
+a[href],
+button:not(:disabled),
+select:not(:disabled),
+summary,
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="date"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
 }
 
-.shadow-soft-xl {
-  box-shadow:
-    0 20px 45px -15px rgba(15, 23, 42, 0.08),
-    0 8px 18px -8px rgba(2, 132, 199, 0.08);
+button:disabled,
+select:disabled {
+  cursor: not-allowed;
 }
 
-.shadow-card-hover {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+/* Clean institutional hospital surfaces (no SaaS aurora or dot grids) */
+.bg-hospital-stone {
+  background-color: #f4f6f8;
 }
 
-.shadow-card-hover:hover {
-  transform: translateY(-5px);
-  box-shadow:
-    0 22px 40px -14px rgba(2, 132, 199, 0.14),
-    0 8px 16px -6px rgba(15, 23, 42, 0.05);
+.bg-hospital-navy {
+  background-color: #0b2545;
 }
 
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
+.shadow-hospital-sm {
+  box-shadow: 0 1px 3px rgba(11, 37, 69, 0.06), 0 1px 2px rgba(11, 37, 69, 0.04);
 }
 
-.animate-float-slow {
-  animation: floatSlow 5s ease-in-out infinite;
+.shadow-hospital-md {
+  box-shadow: 0 6px 20px -6px rgba(11, 37, 69, 0.1), 0 2px 6px -2px rgba(11, 37, 69, 0.05);
+}
+
+.hospital-card {
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hospital-card:hover {
+  border-color: #0e5a8a;
+  box-shadow: 0 8px 22px -10px rgba(11, 37, 69, 0.12);
 }
 
 /* Clean light-theme print styles for appointment slips & OPD register */

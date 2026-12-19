@@ -18,13 +18,13 @@ export function AppointmentSlipModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-sm">
-      <div className="print-card relative w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
+      <div className="print-card relative w-full max-w-lg overflow-hidden rounded-xl border border-slate-300 bg-white shadow-2xl">
         {/* Top Hospital Header Band */}
-        <div className="border-b border-dashed border-slate-200 bg-gradient-to-r from-sky-50 via-white to-teal-50 px-6 py-5">
+        <div className="border-b-2 border-[#0B2545] bg-[#0B2545] px-6 py-4 text-white">
           <button
             type="button"
             onClick={onClose}
-            className="no-print absolute right-4 top-4 rounded-full border border-slate-200 bg-white p-1.5 text-slate-500 hover:bg-slate-50"
+            className="no-print absolute right-4 top-4 rounded-lg border border-white/25 bg-white/10 p-1.5 text-white hover:bg-white/20"
             aria-label="Close slip"
           >
             <X className="h-4 w-4" />
@@ -33,11 +33,11 @@ export function AppointmentSlipModal({
           <div className="flex items-center gap-3">
             <BrandMark />
             <div>
-              <h3 className="font-display text-base font-extrabold text-slate-900 sm:text-lg">
+              <h3 className="font-display text-base font-extrabold text-white sm:text-lg">
                 Healton Orthopedics Center
               </h3>
-              <p className="text-xs font-medium text-teal-700">
-                Dr. Pawan Kumar (MBBS, MS Ortho) • Super Speciality Polyclinic
+              <p className="text-xs font-medium text-teal-300">
+                Dr. Pawan Kumar (MBBS, MS Ortho) • Orthopaedics, Spine &amp; Multi-Speciality
               </p>
             </div>
           </div>
@@ -70,7 +70,9 @@ export function AppointmentSlipModal({
                 {appointment.patientName}
               </dd>
               <dd className="text-xs text-slate-500">
-                {appointment.age} yrs • {appointment.gender}
+                {appointment.age && appointment.age !== '-'
+                  ? `${appointment.age} yrs • ${appointment.gender}`
+                  : appointment.gender}
               </dd>
             </div>
             <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
@@ -118,7 +120,7 @@ export function AppointmentSlipModal({
               href={waUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-xs hover:bg-emerald-700"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15803D] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#166534]"
             >
               <MessageCircle className="h-4 w-4" />
               {lang === 'hi' ? 'व्हाट्सएप पर भेजें' : 'Confirm on WhatsApp'}
@@ -126,7 +128,7 @@ export function AppointmentSlipModal({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-[#0B2545] hover:bg-slate-50"
             >
               <Printer className="h-4 w-4" />
               {lang === 'hi' ? 'प्रिंट पर्ची' : 'Print Pass'}

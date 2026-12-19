@@ -18,6 +18,14 @@ export function ContentEditorPanel() {
   );
   const [bannerEn, setBannerEn] = useState(store?.config.announcementText.en || '');
   const [bannerHi, setBannerHi] = useState(store?.config.announcementText.hi || '');
+  const [facebookUrl, setFacebookUrl] = useState(
+    store?.config.socialLinks?.facebook ||
+      'https://www.facebook.com/profile.php?id=61597988901064'
+  );
+  const [instagramUrl, setInstagramUrl] = useState(
+    store?.config.socialLinks?.instagram ||
+      'https://www.instagram.com/healtonhospital/'
+  );
 
   if (!store) return null;
 
@@ -30,6 +38,10 @@ export function ContentEditorPanel() {
       email: email.trim(),
       address: { en: addressEn.trim(), hi: addressHi.trim() },
       opdHours: { en: opdEn.trim(), hi: opdHi.trim() },
+      socialLinks: {
+        facebook: facebookUrl.trim(),
+        instagram: instagramUrl.trim(),
+      },
       announcementEnabled: bannerEnabled,
       announcementText: { en: bannerEn.trim(), hi: bannerHi.trim() },
     });
@@ -130,6 +142,28 @@ export function ContentEditorPanel() {
               type="text"
               value={opdHi}
               onChange={(e) => setOpdHi(e.target.value)}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900"
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-bold text-slate-700">
+              Official Facebook URL
+            </label>
+            <input
+              type="url"
+              value={facebookUrl}
+              onChange={(e) => setFacebookUrl(e.target.value)}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900"
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-bold text-slate-700">
+              Official Instagram URL
+            </label>
+            <input
+              type="url"
+              value={instagramUrl}
+              onChange={(e) => setInstagramUrl(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900"
             />
           </div>
