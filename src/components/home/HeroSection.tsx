@@ -1,14 +1,11 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Award,
   Bone,
-  CalendarCheck,
+  Calendar,
   Clock,
   FlaskConical,
-  MapPin,
-  PhoneCall,
-  ScanLine,
+  Phone,
   ShieldCheck,
   Stethoscope,
 } from 'lucide-react';
@@ -17,256 +14,225 @@ import { useLanguage } from '../../context/LanguageContext';
 
 export function HeroSection() {
   const { store } = useClinicStore();
-  const { lang, t, localizedPath } = useLanguage();
+  const { lang, localizedPath } = useLanguage();
 
   if (!store) return null;
-  const { config, doctors } = store;
-  const leadDoctor = doctors.find((d) => d.isLead) || doctors[0];
+  const { config } = store;
 
-  const quickDockItems =
+  const quickDock =
     lang === 'hi'
       ? [
           {
-            icon: CalendarCheck,
-            title: 'OPD अपॉइंटमेंट',
-            sub: 'ऑनलाइन टोकन बुक करें',
+            icon: Calendar,
+            title: 'OPD बुक करें',
+            sub: 'तुरंत टोकन स्लिप पाएँ',
             to: localizedPath('/book-appointment'),
             isAnchor: false,
           },
           {
             icon: Bone,
-            title: 'हड्डी व रीढ़ (Spine)',
-            sub: 'फ्रैक्चर, स्लिप डिस्क, गठिया',
-            to: '#ortho-spine',
-            isAnchor: true,
+            title: 'हड्डी व रीढ़ केयर',
+            sub: 'फ्रैक्चर, जोड़ व रीढ़ (Spine)',
+            to: localizedPath('/departments/orthopaedics-spine'),
+            isAnchor: false,
           },
           {
             icon: Stethoscope,
-            title: 'सभी विभाग (OPD)',
-            sub: 'महिला, बाल व मेडिसिन',
-            to: '#departments',
-            isAnchor: true,
+            title: 'डॉक्टर से परामर्श',
+            sub: 'डॉ० पवन कुमार (MS ऑर्थो)',
+            to: localizedPath('/doctors'),
+            isAnchor: false,
           },
           {
             icon: FlaskConical,
-            title: 'X-Ray व PathLabs',
-            sub: 'Dr. Lal PathLabs जाँच',
-            to: '#diagnostics',
-            isAnchor: true,
-          },
-          {
-            icon: MapPin,
-            title: 'पता व रास्ता',
-            sub: 'मिथिला चौक, मनीगाछी',
-            to: '#contact',
-            isAnchor: true,
+            title: 'X-Ray व लैब जाँच',
+            sub: 'USG, ECG व Dr. Lal PathLabs',
+            to: localizedPath('/facilities'),
+            isAnchor: false,
           },
         ]
       : [
           {
-            icon: CalendarCheck,
+            icon: Calendar,
             title: 'Book Appointment',
-            sub: 'Instant OPD Token Slip',
+            sub: 'Schedule OPD consultation',
             to: localizedPath('/book-appointment'),
             isAnchor: false,
           },
           {
             icon: Bone,
-            title: 'Ortho & Spine Unit',
-            sub: 'Joint, Disc & Trauma Care',
-            to: '#ortho-spine',
-            isAnchor: true,
+            title: 'Ortho & Spine Care',
+            sub: 'Fracture, joint & spine unit',
+            to: localizedPath('/departments/orthopaedics-spine'),
+            isAnchor: false,
           },
           {
             icon: Stethoscope,
-            title: 'Multi-Speciality OPD',
-            sub: 'Gynae, Child & Medicine',
-            to: '#departments',
-            isAnchor: true,
+            title: 'Consult Specialist',
+            sub: 'Dr. Pawan Kumar (MS Ortho)',
+            to: localizedPath('/doctors'),
+            isAnchor: false,
           },
           {
             icon: FlaskConical,
-            title: 'Lab & Digital X-Ray',
-            sub: 'Dr. Lal PathLabs Centre',
-            to: '#diagnostics',
-            isAnchor: true,
-          },
-          {
-            icon: MapPin,
-            title: 'Directions & Map',
-            sub: 'Mithila Chowk, Manigachhi',
-            to: '#contact',
-            isAnchor: true,
+            title: 'Diagnostics & Lab',
+            sub: 'X-Ray, USG, ECG & Pathology',
+            to: localizedPath('/facilities'),
+            isAnchor: false,
           },
         ];
 
-  const keyFacts =
+  const keyMetrics =
     lang === 'hi'
       ? [
-          { icon: Award, label: 'MBBS, MS (Ortho)', sub: 'डॉ० पवन कुमार — प्रमुख सर्जन' },
-          { icon: Bone, label: 'हड्डी व रीढ़ (Spine)', sub: 'स्लिप डिस्क, गठिया व प्लास्टर' },
-          { icon: ScanLine, label: 'X-Ray • ECG • USG', sub: 'उसी दिन डॉक्टर रिपोर्ट समीक्षा' },
-          { icon: FlaskConical, label: 'Dr. Lal PathLabs', sub: 'अधिकृत ब्लड व पैथोलॉजी केंद्र' },
+          { k: 'आपातकालीन सेवा', v: '24×7 ट्रॉमा व फ्रैक्चर' },
+          { k: 'प्रमुख विशेषज्ञता', v: 'Ortho, Spine & Trauma' },
+          { k: 'लैब पार्टनर', v: 'Dr Lal PathLabs' },
+          { k: 'इन-हाउस जाँच', v: 'Digital X-Ray, ECG, USG' },
         ]
       : [
-          { icon: Award, label: 'MBBS, MS (Ortho)', sub: 'Dr. Pawan Kumar — Lead Surgeon' },
-          { icon: Bone, label: 'Ortho & Spine Care', sub: 'Fracture, Disc, Sciatica & Arthritis' },
-          { icon: ScanLine, label: 'X-Ray • ECG • USG', sub: 'Same-Day Imaging & Review' },
-          { icon: FlaskConical, label: 'Dr. Lal PathLabs', sub: 'Authorised Collection Centre' },
+          { k: 'Emergency Care', v: 'Open 24×7' },
+          { k: 'Primary Focus', v: 'Ortho, Spine & Trauma' },
+          { k: 'Lab Partner', v: 'Dr Lal PathLabs' },
+          { k: 'On-Campus Imaging', v: 'X-Ray, ECG & USG' },
         ];
 
   return (
-    <section className="relative border-b border-slate-200 bg-white">
-      {/* Main Institutional Hero Split */}
+    <section className="border-b border-[#E5E9F0] bg-[#F6F8FB]">
+      {/* Hero Split */}
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:py-14 lg:grid-cols-12 lg:gap-12">
-        {/* Left Clinical Headline Column */}
-        <div className="lg:col-span-7">
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-2 rounded border border-[#0B6E69]/25 bg-[#0B6E69]/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0B6E69]">
-              <ShieldCheck className="h-3.5 w-3.5" />
+        {/* Left Copy Column */}
+        <div className="lg:col-span-6">
+          <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-wider text-[#0B7A4B]">
+            <span className="h-0.5 w-6 bg-[#0B7A4B]" />
+            <span>
               {lang === 'hi'
-                ? 'ऑर्थोपेडिक्स, रीढ़ (Spine) एवं मल्टी-स्पेशियलिटी हॉस्पिटल'
-                : 'Orthopaedics, Spine & Multi-Speciality Hospital'}
-            </div>
-            <div className="inline-flex items-center gap-1.5 rounded border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-bold text-[#0B2545]">
-              <MapPin className="h-3.5 w-3.5 text-[#0E5A8A]" />
-              {lang === 'hi'
-                ? 'मिथिला चौक, मनीगाछी, दरभंगा'
-                : 'Mithila Chowk, Manigachhi, Darbhanga'}
-            </div>
+                ? 'हड्डी, रीढ़ एवं मल्टी-स्पेशियलिटी • मिथिला चौक, मनीगाछी, दरभंगा'
+                : 'Multi-Speciality Hospital • Mithila Chowk, Manigachhi, Darbhanga'}
+            </span>
           </div>
 
-          <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.16] tracking-tight text-[#0B2545] sm:text-4xl lg:text-[2.95rem]">
-            {lang === 'hi'
-              ? 'हड्डी, जोड़, रीढ़ (Spine) एवं परिवार के संपूर्ण इलाज का भरोसेमंद अस्पताल'
-              : 'Trusted Orthopaedic, Spine & Multi-Speciality Hospital in Darbhanga'}
+          <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.13] tracking-tight text-[#0A224E] sm:text-5xl">
+            {lang === 'hi' ? (
+              <>हड्डी, रीढ़ (Spine) एवं मल्टी-स्पेशियलिटी इलाज का प्रमुख केंद्र</>
+            ) : (
+              <>Centre of Excellence in Orthopaedics, Spine &amp; Multi-Speciality Care</>
+            )}
           </h1>
 
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#4A5568] sm:text-base">
             {lang === 'hi'
-              ? 'डॉ० पवन कुमार (MBBS, MS ऑर्थोपेडिक्स) के नेतृत्व में हड्डी व फ्रैक्चर, रीढ़ व स्लिप डिस्क, साइटिका, कंप्यूटर प्लास्टर एवं फिजियोथेरेपी — साथ ही स्त्री व प्रसूति रोग (Obs & Gynae), बाल रोग, जेनरल मेडिसिन, डिजिटल X-Ray और Dr. Lal PathLabs जाँच एक ही परिसर में।'
-              : 'Led by Dr. Pawan Kumar (MBBS, MS Orthopaedics), providing dedicated bone, joint, spine & trauma care alongside Obstetrics & Gynaecology, Paediatrics, General Medicine, Physiotherapy, Digital X-Ray, ECG, Ultrasound, and Authorised Dr. Lal PathLabs diagnostics under one roof.'}
+              ? 'डॉ० पवन कुमार (MBBS, MS ऑर्थोपेडिक्स) के नेतृत्व में फ्रैक्चर प्लास्टर, स्लिप डिस्क, साइटिका और 24×7 ट्रॉमा केयर — साथ ही स्त्री व प्रसूति रोग, बाल रोग, जेनरल मेडिसिन एवं अधिकृत जाँच सुविधाएँ।'
+              : 'Led by Dr. Pawan Kumar (M.B.B.S., M.S. Orthopaedics), Healton Orthopedics Center provides specialized fracture fixation, spine disorder management, and trauma care alongside Obs & Gynaecology, Paediatrics, General Medicine, and authorised diagnostics.'}
           </p>
 
-          {/* Primary Institutional Actions */}
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link
               to={localizedPath('/book-appointment')}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#0B6E69] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#095854]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#0A224E] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#07193A]"
             >
-              <CalendarCheck className="h-4 w-4" />
-              <span>{lang === 'hi' ? 'OPD अपॉइंटमेंट बुक करें' : 'Book OPD Appointment'}</span>
-              <ArrowRight className="h-4 w-4" />
+              <Calendar className="h-4 w-4" />
+              <span>{lang === 'hi' ? 'OPD परामर्श बुक करें' : 'Book OPD Consultation'}</span>
             </Link>
 
             <a
               href={`tel:+91${config.phones[0]}`}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3.5 text-sm font-bold text-[#0B2545] transition hover:border-[#0B2545] hover:bg-slate-50 tabular-nums"
+              className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-red-50/70 px-5 py-3 text-sm font-bold text-red-700 transition hover:bg-red-100/70 tabular-nums"
             >
-              <PhoneCall className="h-4 w-4 text-[#B91C1C]" />
-              <span>+91 {config.phones[0]}</span>
+              <Phone className="h-4 w-4" />
+              <span>
+                {lang === 'hi' ? 'इमरजेंसी:' : 'Emergency:'} {config.phones[0]}
+              </span>
             </a>
           </div>
 
-          {/* Factual Key Credentials Strip */}
-          <div className="mt-8 grid grid-cols-2 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-4">
-            {keyFacts.map((fact) => {
-              const Icon = fact.icon;
-              return (
-                <div key={fact.label}>
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0B2545]">
-                    <Icon className="h-4 w-4 shrink-0 text-[#0B6E69]" />
-                    <span className="truncate">{fact.label}</span>
-                  </div>
-                  <div className="mt-0.5 text-[11px] leading-snug text-slate-600">
-                    {fact.sub}
-                  </div>
-                </div>
-              );
-            })}
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#64748B]">
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5 text-[#0B7A4B]" />
+              {lang === 'hi' ? 'OPD: सुबह 9:00 – शाम 8:00 (प्रतिदिन)' : 'OPD: 9:00 AM – 8:00 PM (Daily)'}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#0B7A4B]" />
+              {lang === 'hi' ? 'Dr. Lal PathLabs अधिकृत केंद्र' : 'Authorised Dr. Lal PathLabs Centre'}
+            </span>
           </div>
         </div>
 
-        {/* Right Clean Editorial Doctor Portrait Card (No floating blur/glass gimmicks) */}
-        <div className="lg:col-span-5">
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-hospital-md">
-            <div className="relative bg-slate-100">
-              <img
-                src={leadDoctor.photo}
-                alt={t(leadDoctor.name)}
-                className="h-[340px] w-full object-cover object-top sm:h-[380px]"
-              />
-            </div>
-
-            <div className="border-t border-slate-200 bg-white p-5">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="font-display text-lg font-extrabold text-[#0B2545]">
-                    {t(leadDoctor.name)}
-                  </h2>
-                  <div className="text-xs font-bold text-[#0B6E69]">
-                    {t(leadDoctor.qualifications)}
-                  </div>
-                  <div className="mt-0.5 text-xs text-slate-600">
-                    {t(leadDoctor.role)}
-                  </div>
-                </div>
-                <Link
-                  to={`${localizedPath('/book-appointment')}?dept=orthopedics-spine`}
-                  className="shrink-0 rounded-lg bg-[#0B2545] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#0E5A8A]"
-                >
-                  {lang === 'hi' ? 'टोकन लें' : 'Book OPD'}
-                </Link>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[11px] font-medium text-slate-600">
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-[#0E5A8A]" />
-                  {t(leadDoctor.opdHours)}
-                </span>
-                <span className="inline-flex items-center gap-1 font-bold text-[#0B6E69]">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {lang === 'hi'
-                    ? 'मिथिला चौक, मनीगाछी, दरभंगा'
-                    : 'Mithila Chowk, Manigachhi, Darbhanga'}
-                </span>
-              </div>
+        {/* Right Framed REAL Hospital Photo */}
+        <div className="lg:col-span-6">
+          <div className="overflow-hidden rounded-2xl border border-[#E5E9F0] bg-white p-2 shadow-[0_14px_38px_-12px_rgba(10,34,78,0.12)]">
+            <img
+              src="/images/clinic-exterior-wide.jpg"
+              alt={
+                lang === 'hi'
+                  ? 'हिल्टन ऑर्थोपेडिक्स सेंटर, मिथिला चौक, मनीगाछी, दरभंगा'
+                  : 'Healton Orthopedics Center, Mithila Chowk, Manigachhi, Darbhanga'
+              }
+              className="aspect-[16/10] w-full rounded-xl object-cover"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 pt-2.5 pb-1 text-[11px] font-semibold">
+              <span className="text-[#0A224E]">
+                {lang === 'hi'
+                  ? 'मिथिला चौक, सरस्वती विद्या मंदिर के सामने, मनीगाछी, दरभंगा – 847422'
+                  : 'Mithila Chowk, Opp. Saraswati Vidya Mandir, Manigachhi, Darbhanga – 847422'}
+              </span>
+              <span className="text-[#0B7A4B] tabular-nums">
+                {config.phones[0]} / {config.phones[1]}
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Medanta-Style Quick Action Dock ("Digital Front Door") */}
-      <div className="border-t border-slate-200 bg-[#0B2545]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-3 lg:grid-cols-5 lg:divide-y-0">
-          {quickDockItems.map((item) => {
-            const Icon = item.icon;
-            const inner = (
-              <div className="group flex h-full items-center gap-3 px-4 py-4 transition hover:bg-[#0E335E]">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-teal-300 transition group-hover:bg-[#0B6E69] group-hover:text-white">
-                  <Icon className="h-5 w-5" />
+      {/* 4-Card Quick Action Dock (Matching PDF Page 1) */}
+      <div className="border-t border-[#E5E9F0] bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-6">
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {quickDock.map((item) => {
+              const Icon = item.icon;
+              const inner = (
+                <div className="pdf-card group flex items-center justify-between gap-3 rounded-xl px-4 py-3.5">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F6F8FB] text-[#0A224E] transition group-hover:bg-[#E9F6EF] group-hover:text-[#0B7A4B]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="truncate text-sm font-bold text-[#0A224E]">
+                        {item.title}
+                      </div>
+                      <div className="truncate text-[11px] text-[#64748B]">
+                        {item.sub}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[#0B7A4B] transition-transform group-hover:translate-x-0.5" />
                 </div>
-                <div className="min-w-0">
-                  <div className="truncate text-xs font-bold text-white sm:text-sm">
-                    {item.title}
-                  </div>
-                  <div className="truncate text-[11px] text-slate-300">
-                    {item.sub}
-                  </div>
+              );
+              return item.isAnchor ? (
+                <a key={item.title} href={item.to}>
+                  {inner}
+                </a>
+              ) : (
+                <Link key={item.title} to={item.to}>
+                  {inner}
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* 4-Column Left-Border Key Facts Strip */}
+          <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#E5E9F0] pt-5 lg:grid-cols-4">
+            {keyMetrics.map((m) => (
+              <div key={m.k} className="border-l-2 border-[#0B7A4B] pl-3.5">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                  {m.k}
+                </div>
+                <div className="mt-0.5 text-sm font-extrabold text-[#0A224E]">
+                  {m.v}
                 </div>
               </div>
-            );
-
-            return item.isAnchor ? (
-              <a key={item.title} href={item.to}>
-                {inner}
-              </a>
-            ) : (
-              <Link key={item.title} to={item.to}>
-                {inner}
-              </Link>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>

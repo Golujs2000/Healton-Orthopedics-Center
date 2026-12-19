@@ -13,7 +13,7 @@ export function BookAppointmentPage() {
   const { lang, localizedPath } = useLanguage();
 
   return (
-    <div className="min-h-[82vh] bg-[#F4F6F8] py-10 sm:py-12">
+    <div className="min-h-[82vh] bg-[#F6F8FB] py-10 sm:py-14">
       <SeoHead page="book" />
       <div className="mx-auto max-w-4xl px-4">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">

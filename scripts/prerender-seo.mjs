@@ -121,7 +121,96 @@ const routes = [
       'हिल्टन ऑर्थोपेडिक्स सेंटर में बुक की गई अपनी OPD टोकन पर्ची देखें और प्रिंट करें।',
     isHindi: true,
   },
+  // Dedicated Navbar Pages
+  {
+    outFile: 'specialities/index.html',
+    lang: 'en-IN',
+    enPath: '/specialities',
+    hiPath: '/hi/specialities',
+    title: 'All Departments & Treatments | Healton Orthopedics Center Manigachhi',
+    description: 'Explore dedicated pages for Orthopaedics, Spine, Fracture & Trauma, Physiotherapy, Obs & Gynae, Paediatrics, General Medicine, Digital X-Ray & Dr Lal PathLabs.',
+    isHindi: false,
+  },
+  {
+    outFile: 'hi/specialities/index.html',
+    lang: 'hi-IN',
+    enPath: '/specialities',
+    hiPath: '/hi/specialities',
+    title: 'सभी विभाग एवं उपचार | हिल्टन ऑर्थोपेडिक्स सेंटर, मनीगाछी',
+    description: 'हड्डी, रीढ़ (Spine), फ्रैक्चर, फिजियोथेरेपी, महिला रोग, बाल रोग, मेडिसिन, डिजिटल X-Ray व Dr Lal PathLabs के सभी विभाग देखें।',
+    isHindi: true,
+  },
+  {
+    outFile: 'doctors/index.html',
+    lang: 'en-IN',
+    enPath: '/doctors',
+    hiPath: '/hi/doctors',
+    title: 'Our Specialists & Dr. Pawan Kumar (MS Ortho) | Healton Orthopedics Center',
+    description: 'Meet Dr. Pawan Kumar (MBBS, MS Orthopaedics) and our multi-speciality OPD team at Mithila Chowk, Manigachhi, Darbhanga.',
+    isHindi: false,
+  },
+  {
+    outFile: 'hi/doctors/index.html',
+    lang: 'hi-IN',
+    enPath: '/doctors',
+    hiPath: '/hi/doctors',
+    title: 'हमारे विशेषज्ञ डॉक्टर | डॉ० पवन कुमार (MS ऑर्थो) — मनीगाछी',
+    description: 'डॉ० पवन कुमार (MBBS, MS ऑर्थोपेडिक्स) एवं हमारे अन्य विशेषज्ञ OPD विभागों की जानकारी देखें।',
+    isHindi: true,
+  },
+  {
+    outFile: 'facilities/index.html',
+    lang: 'en-IN',
+    enPath: '/facilities',
+    hiPath: '/hi/facilities',
+    title: 'Facilities, Digital X-Ray & Dr Lal PathLabs | Healton Orthopedics Center',
+    description: 'Digital X-Ray, ECG, Ultrasound (USG), Authorised Dr Lal PathLabs, Minor OT, Guided Plaster, Physiotherapy, Day-Care & Pharmacy in Manigachhi.',
+    isHindi: false,
+  },
+  {
+    outFile: 'hi/facilities/index.html',
+    lang: 'hi-IN',
+    enPath: '/facilities',
+    hiPath: '/hi/facilities',
+    title: 'अस्पताल सुविधाएँ, X-Ray व Dr Lal PathLabs | मनीगाछी',
+    description: 'मनीगाछी में डिजिटल X-Ray, ECG, USG, अधिकृत Dr Lal PathLabs, Minor OT, फिजियोथेरेपी व फार्मेसी सुविधाएँ।',
+    isHindi: true,
+  },
 ];
+
+// Dedicated Department & Treatment SEO Routes (EN + HI)
+const departmentSlugs = [
+  ['orthopaedics-spine', 'Orthopaedics, Bone & Joint Care', 'हड्डी एवं जोड़ रोग विभाग'],
+  ['fracture-trauma', 'Fracture, Trauma & Minor OT', 'फ्रैक्चर, ट्रॉमा व Minor OT'],
+  ['spine-slip-disc', 'Spine, Slip Disc & Sciatica Clinic', 'रीढ़, स्लिप डिस्क व साइटिका क्लिनिक'],
+  ['joint-arthritis', 'Joint Care & Arthritis Unit', 'जोड़ दर्द एवं गठिया यूनिट'],
+  ['physiotherapy', 'Physiotherapy & Spine Rehab', 'फिजियोथेरेपी एवं रिहैब सेंटर'],
+  ['obs-gynae', 'Obs & Gynae (Women’s Health)', 'स्त्री एवं प्रसूति रोग विभाग'],
+  ['pediatrics', 'Child Care & Paediatrics', 'बाल एवं शिशु रोग विभाग'],
+  ['general-medicine', 'General Medicine & Day-Care OPD', 'जेनरल मेडिसिन एवं Day-Care'],
+  ['diagnostics-lab', 'Digital X-Ray, ECG, USG & Dr Lal PathLabs', 'डिजिटल X-Ray, ECG, USG व Dr Lal PathLabs'],
+];
+
+for (const [slug, enName, hiName] of departmentSlugs) {
+  routes.push({
+    outFile: `departments/${slug}/index.html`,
+    lang: 'en-IN',
+    enPath: `/departments/${slug}`,
+    hiPath: `/hi/departments/${slug}`,
+    title: `${enName} | Healton Orthopedics Center Manigachhi, Darbhanga`,
+    description: `${enName} at Healton Orthopedics Center, Mithila Chowk, Opp. Saraswati Vidya Mandir, Manigachhi, Darbhanga. Book OPD consultation online.`,
+    isHindi: false,
+  });
+  routes.push({
+    outFile: `hi/departments/${slug}/index.html`,
+    lang: 'hi-IN',
+    enPath: `/departments/${slug}`,
+    hiPath: `/hi/departments/${slug}`,
+    title: `${hiName} | हिल्टन ऑर्थोपेडिक्स सेंटर, मनीगाछी, दरभंगा`,
+    description: `मिथिला चौक, मनीगाछी, दरभंगा स्थित हिल्टन ऑर्थोपेडिक्स सेंटर में ${hiName} की पूरी सुविधा। ऑनलाइन OPD बुक करें।`,
+    isHindi: true,
+  });
+}
 
 for (const r of routes) {
   const canonicalUrl = `${SITE_URL}${r.isHindi ? r.hiPath : r.enPath}`;

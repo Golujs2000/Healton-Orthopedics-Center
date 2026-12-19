@@ -18,9 +18,9 @@ export function AppointmentSlipModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-sm">
-      <div className="print-card relative w-full max-w-lg overflow-hidden rounded-xl border border-slate-300 bg-white shadow-2xl">
-        {/* Top Hospital Header Band */}
-        <div className="border-b-2 border-[#0B2545] bg-[#0B2545] px-6 py-4 text-white">
+      <div className="print-card relative w-full max-w-lg overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-2xl">
+        {/* Institutional Navy Slip Header */}
+        <div className="border-b-2 border-[#0A224E] bg-[#0A224E] px-6 py-4 text-white">
           <button
             type="button"
             onClick={onClose}
@@ -33,11 +33,11 @@ export function AppointmentSlipModal({
           <div className="flex items-center gap-3">
             <BrandMark />
             <div>
-              <h3 className="font-display text-base font-extrabold text-white sm:text-lg">
+              <h3 className="text-base font-extrabold text-white sm:text-lg">
                 Healton Orthopedics Center
               </h3>
-              <p className="text-xs font-medium text-teal-300">
-                Dr. Pawan Kumar (MBBS, MS Ortho) • Orthopaedics, Spine &amp; Multi-Speciality
+              <p className="text-xs font-semibold text-emerald-300">
+                Dr. Pawan Kumar (MBBS, MS Ortho) · Orthopaedics, Spine &amp; Multi-Speciality
               </p>
             </div>
           </div>
@@ -120,7 +120,7 @@ export function AppointmentSlipModal({
               href={waUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15803D] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#166534]"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#0B7A4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#08633D]"
             >
               <MessageCircle className="h-4 w-4" />
               {lang === 'hi' ? 'व्हाट्सएप पर भेजें' : 'Confirm on WhatsApp'}

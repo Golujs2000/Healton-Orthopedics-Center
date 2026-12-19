@@ -51,20 +51,20 @@ export function AboutPage() {
         ];
 
   return (
-    <div className="bg-[#F4F6F8] pb-16">
+    <div className="bg-white pb-16">
       <SeoHead page="about" />
 
-      {/* Institutional Header Band */}
-      <div className="border-b border-slate-200 bg-[#0B2545] py-12 text-white sm:py-14">
+      {/* Calm Light Header */}
+      <div className="border-b border-[#E5E9F0] bg-[#F6F8FB] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-300">
+          <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#0B7A4B]">
             <Building2 className="h-3.5 w-3.5" />
             {lang === 'hi' ? 'अस्पताल परिचय' : 'About Our Hospital'}
           </div>
-          <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-4xl">
+          <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#0A224E] sm:text-4xl">
             {t(store.config.clinicName)}
           </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-200 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#4A5568] sm:text-base">
             {lang === 'hi'
               ? 'मिथिला चौक, सरस्वती विद्या मंदिर स्कूल के सामने, मनीगाछी (दरभंगा) में स्थित हिल्टन ऑर्थोपेडिक्स सेंटर क्षेत्र के मरीजों को किफायती, सही और भरोसेमंद हड्डी, रीढ़ (Spine) एवं मल्टी-स्पेशियलिटी इलाज देने के लिए समर्पित है।'
               : 'Located at Mithila Chowk, opposite Saraswati Vidya Mandir in Manigachhi (Darbhanga, Bihar), Healton Orthopedics Center is an orthopaedic, spine, and multi-speciality hospital committed to accessible, ethical, and modern healthcare.'}
@@ -72,7 +72,7 @@ export function AboutPage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 pt-10">
+      <div className="mx-auto max-w-7xl px-4 pt-12">
         {/* Pillars */}
         <div className="grid gap-5 md:grid-cols-3">
           {pillars.map((p) => (
@@ -146,7 +146,7 @@ export function AboutPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to={localizedPath('/book-appointment')}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0B6E69] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#095854]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#0B7A4B] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#08633D]"
               >
                 <CalendarCheck className="h-4 w-4" />
                 {lang === 'hi' ? 'OPD बुक करें' : 'Book Appointment'}

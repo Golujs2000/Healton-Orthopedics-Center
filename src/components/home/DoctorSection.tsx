@@ -1,11 +1,5 @@
 import { Link } from 'react-router-dom';
-import {
-  Award,
-  CalendarCheck,
-  CheckCircle2,
-  Clock,
-  PhoneCall,
-} from 'lucide-react';
+import { Calendar, Check, Clock, Phone } from 'lucide-react';
 import { useClinicStore } from '../../context/ClinicStoreContext';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -16,142 +10,134 @@ export function DoctorSection() {
   if (!store) return null;
   const leadDoctor = store.doctors.find((d) => d.isLead) || store.doctors[0];
 
-  const credentialsRows =
+  const credentials =
     lang === 'hi'
       ? [
-          { label: 'डिग्री / योग्यता', value: t(leadDoctor.qualifications) },
-          { label: 'प्रमुख क्षेत्र', value: 'हड्डी, जोड़, रीढ़ (Spine), नस एवं ट्रॉमा सर्जरी' },
+          { label: 'विशेषज्ञता', value: 'हड्डी, जोड़, रीढ़ (Spine) एवं ट्रॉमा सर्जन' },
           { label: 'OPD समय', value: t(leadDoctor.opdHours) },
-          { label: 'स्थान', value: 'मिथिला चौक, सरस्वती विद्या मंदिर के सामने, मनीगाछी' },
+          { label: 'स्थान', value: 'मिथिला चौक, सरस्वती विद्या मंदिर के सामने, मनीगाछी, दरभंगा – 847422' },
         ]
       : [
-          { label: 'Qualifications', value: t(leadDoctor.qualifications) },
-          { label: 'Primary Focus', value: 'Orthopaedics, Spine & Disc Disorders, Trauma & Joints' },
+          { label: 'Speciality', value: 'Orthopaedic, Joint, Spine & Trauma Surgeon' },
           { label: 'OPD Schedule', value: t(leadDoctor.opdHours) },
-          { label: 'Hospital Desk', value: 'Mithila Chowk, Opp. Saraswati Vidya Mandir, Manigachhi' },
+          { label: 'Location', value: 'Mithila Chowk, Opp. Saraswati Vidya Mandir, Manigachhi, Darbhanga – 847422' },
         ];
 
-  const clinicalFocus =
+  const expertise =
     lang === 'hi'
       ? [
-          'कमर दर्द, स्लिप डिस्क, साइटिका व नस दबने का इलाज',
-          'घुटने, कूल्हे व कंधे के दर्द एवं गठिया (Arthritis) की देखभाल',
-          'कंप्यूटर / डिजिटल X-Ray देख कर सटीक फ्रैक्चर प्लास्टर',
-          'स्टील प्लेट/रॉड लगाने व निकालने और Minor OT की सुविधा',
+          'फ्रैक्चर इलाज, प्लास्टर / POP व स्टील फिक्सेशन',
+          'रीढ़ (Spine), स्लिप डिस्क व साइटिका इलाज',
+          'घुटने, कमर, गर्दन व जोड़ दर्द का प्रबंधन',
+          'ट्रॉमा चोट, Minor OT व फिजियोथेरेपी मार्गदर्शन',
         ]
       : [
-          'Slip disc, sciatica, cervical spondylitis & chronic back/neck pain',
-          'Knee, hip & shoulder osteoarthritis and joint stiffness management',
-          'Digital X-Ray / computer-guided plastering & acute fracture care',
-          'Steel implant fixation & removal, sterile suturing & wound care',
+          'Fracture treatment, Plaster / POP & implant fixation',
+          'Spine disorders, Slip Disc & Sciatica care',
+          'Knee, back, neck & joint pain management',
+          'Accident trauma, Minor OT & mobility rehab',
         ];
 
   return (
-    <section id="doctor" className="border-b border-slate-200 bg-white py-14 sm:py-18">
+    <section id="doctor" className="border-b border-[#E5E9F0] bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4">
-        <div className="border-b border-slate-200 pb-5">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0B6E69]">
-            {lang === 'hi' ? 'प्रमुख विशेषज्ञ डॉक्टर' : 'Meet Our Lead Specialist'}
-          </span>
-          <h2 className="mt-1.5 font-display text-2xl font-extrabold text-[#0B2545] sm:text-3xl">
-            {lang === 'hi'
-              ? 'डॉ० पवन कुमार — हड्डी, रीढ़ एवं ट्रॉमा सर्जन'
-              : 'Consultant Profile & Clinical Expertise'}
-          </h2>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-wider text-[#0B7A4B]">
+              <span className="h-0.5 w-6 bg-[#0B7A4B]" />
+              <span>{lang === 'hi' ? 'प्रमुख चिकित्सक नेतृत्व' : 'Clinical Leadership'}</span>
+            </div>
+            <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0A224E] sm:text-3xl">
+              {lang === 'hi' ? 'हमारे प्रमुख विशेषज्ञ डॉक्टर' : 'Meet Our Lead Specialist'}
+            </h2>
+          </div>
+          <Link
+            to={localizedPath('/about')}
+            className="text-xs font-bold text-[#0A224E] hover:text-[#0B7A4B]"
+          >
+            {lang === 'hi' ? 'अस्पताल परिचय देखें →' : 'View Hospital Profile →'}
+          </Link>
         </div>
 
-        <div className="mt-8 grid items-start gap-8 rounded-xl border border-slate-200 bg-[#F4F6F8] p-5 sm:p-8 lg:grid-cols-12">
-          {/* Doctor Portrait */}
-          <div className="lg:col-span-4">
-            <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
-              <img
-                src={leadDoctor.photo}
-                alt={t(leadDoctor.name)}
-                className="h-[340px] w-full object-cover object-top sm:h-[380px]"
-              />
-              <div className="border-t border-slate-200 bg-white px-4 py-3 text-center">
-                <div className="font-display text-base font-extrabold text-[#0B2545]">
-                  {t(leadDoctor.name)}
-                </div>
-                <div className="text-xs font-bold text-[#0B6E69]">
-                  {t(leadDoctor.qualifications)}
-                </div>
+        {/* Clean Lead Specialist Card (Matching PDF Page 2) */}
+        <div className="mt-8 overflow-hidden rounded-2xl border border-[#E5E9F0] bg-white p-5 shadow-[0_8px_28px_-12px_rgba(10,34,78,0.08)] sm:p-7">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            {/* Real Portrait of Dr. Pawan Kumar */}
+            <div className="lg:col-span-4">
+              <div className="overflow-hidden rounded-xl border border-[#E5E9F0] bg-[#F6F8FB]">
+                <img
+                  src={leadDoctor.photo}
+                  alt={t(leadDoctor.name)}
+                  className="aspect-[4/4.3] w-full object-cover object-top"
+                />
               </div>
             </div>
-          </div>
 
-          {/* Structured Hospital Consultant Details */}
-          <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-1.5 rounded bg-[#0B2545] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-              <Award className="h-3.5 w-3.5 text-amber-300" />
-              {lang === 'hi' ? 'वरिष्ठ परामर्शदाता एवं सर्जन' : 'Senior Consultant & Lead Surgeon'}
-            </div>
-
-            <h3 className="mt-3 font-display text-2xl font-extrabold text-[#0B2545]">
-              {t(leadDoctor.name)}
-            </h3>
-            <p className="mt-1 text-sm font-semibold text-[#0B6E69]">
-              {t(leadDoctor.role)}
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
-              {t(leadDoctor.bio)}
-            </p>
-
-            {/* Credentials Table */}
-            <dl className="mt-5 grid overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-2">
-              {credentialsRows.map((row, idx) => (
-                <div
-                  key={row.label}
-                  className={`p-3.5 ${idx < 2 ? 'border-b border-slate-200' : ''} ${
-                    idx % 2 === 0 ? 'sm:border-r sm:border-slate-200' : ''
-                  }`}
-                >
-                  <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    {row.label}
-                  </dt>
-                  <dd className="mt-0.5 text-xs font-bold text-[#0B2545] sm:text-sm">
-                    {row.value}
-                  </dd>
+            {/* Credentials & Actions */}
+            <div className="lg:col-span-8">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-display text-2xl font-extrabold text-[#0A224E] sm:text-3xl">
+                    {t(leadDoctor.name)}
+                  </h3>
+                  <div className="mt-0.5 text-sm font-bold text-[#0B7A4B]">
+                    {t(leadDoctor.qualifications)}
+                  </div>
                 </div>
-              ))}
-            </dl>
-
-            {/* Clinical Focus List */}
-            <div className="mt-5 rounded-lg border border-slate-200 bg-white p-4">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                {lang === 'hi' ? 'मुख्य इलाज व सुविधाएँ' : 'Areas of Clinical Focus'}
+                <span className="rounded bg-[#E9F6EF] px-2.5 py-1 text-[11px] font-bold text-[#0B7A4B]">
+                  {lang === 'hi' ? 'OPD उपलब्ध' : 'OPD Available'}
+                </span>
               </div>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {clinicalFocus.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-xs font-semibold text-slate-700">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0B6E69]" />
-                    <span>{item}</span>
-                  </li>
+
+              <dl className="mt-5 divide-y divide-[#E5E9F0] border-y border-[#E5E9F0] text-xs sm:text-sm">
+                {credentials.map((row) => (
+                  <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
+                    <dt className="font-semibold text-[#64748B] sm:col-span-3">
+                      {row.label}
+                    </dt>
+                    <dd className="inline-flex items-center gap-1.5 font-bold text-[#0A224E] sm:col-span-9">
+                      {row.label === 'OPD Schedule' || row.label === 'OPD समय' ? (
+                        <Clock className="h-3.5 w-3.5 shrink-0 text-[#0B7A4B]" />
+                      ) : null}
+                      <span>{row.value}</span>
+                    </dd>
+                  </div>
                 ))}
-              </ul>
-            </div>
+              </dl>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link
-                to={`${localizedPath('/book-appointment')}?dept=orthopedics-spine`}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0B6E69] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#095854]"
-              >
-                <CalendarCheck className="h-4 w-4" />
-                {lang === 'hi'
-                  ? 'डॉ० पवन कुमार से OPD बुक करें'
-                  : 'Book Consultation with Dr. Pawan Kumar'}
-              </Link>
-              <a
-                href={`tel:+91${store.config.phones[0]}`}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0B2545] transition hover:border-[#0B2545] tabular-nums"
-              >
-                <PhoneCall className="h-4 w-4 text-[#B91C1C]" />
-                +91 {store.config.phones[0]}
-              </a>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-                <Clock className="h-3.5 w-3.5 text-[#0E5A8A]" />
-                {lang === 'hi' ? 'प्रतिदिन उपलब्ध' : 'Available Daily'}
-              </span>
+              <div className="mt-5">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                  {lang === 'hi' ? 'प्रमुख विशेषज्ञता क्षेत्र' : 'Areas of Clinical Expertise'}
+                </div>
+                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {expertise.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-xs font-semibold text-[#0A224E]"
+                    >
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0B7A4B]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link
+                  to={`${localizedPath('/book-appointment')}?dept=orthopedics-spine`}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#0B7A4B] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#08633D]"
+                >
+                  <Calendar className="h-3.5 w-3.5" />
+                  <span>{lang === 'hi' ? 'परामर्श बुक करें' : 'Book Consultation'}</span>
+                </Link>
+                <a
+                  href={`tel:+91${store.config.phones[0]}`}
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#E5E9F0] bg-white px-5 py-2.5 text-xs font-bold text-[#0A224E] transition hover:border-[#0A224E] tabular-nums"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#0B7A4B]" />
+                  <span>+91 {store.config.phones[0]}</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
