@@ -158,18 +158,45 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Framed REAL Hospital Photo */}
+        {/* Right Framed Doctor Spotlight (Dr. Pawan Kumar) */}
         <div className="lg:col-span-6">
           <div className="overflow-hidden rounded-2xl border border-[#E5E9F0] bg-white p-2 shadow-[0_14px_38px_-12px_rgba(10,34,78,0.12)]">
-            <img
-              src="/images/clinic-exterior-wide.jpg"
-              alt={
-                lang === 'hi'
-                  ? 'हिल्टन ऑर्थोपेडिक्स सेंटर, मिथिला चौक, मनीगाछी, दरभंगा'
-                  : 'Healton Orthopedics Center, Mithila Chowk, Manigachhi, Darbhanga'
-              }
-              className="aspect-[16/10] w-full rounded-xl object-cover"
-            />
+            <div className="relative overflow-hidden rounded-xl bg-[#F6F8FB]">
+              <img
+                src="/images/dr-pawan-kumar.jpg"
+                alt={
+                  lang === 'hi'
+                    ? 'डॉ० पवन कुमार (MBBS, MS ऑर्थोपेडिक्स) — हिल्टन ऑर्थोपेडिक्स सेंटर, मनीगाछी, दरभंगा'
+                    : 'Dr. Pawan Kumar (MBBS, MS Orthopaedics) — Healton Orthopedics Center, Manigachhi, Darbhanga'
+                }
+                fetchPriority="high"
+                className="aspect-[4/3.6] w-full object-cover object-top sm:aspect-[16/11]"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A224E]/95 via-[#0A224E]/75 to-transparent px-4 pt-12 pb-3.5 text-white sm:px-5 sm:pb-4">
+                <div className="flex flex-wrap items-end justify-between gap-2">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 rounded bg-[#0B7A4B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                      {lang === 'hi' ? 'प्रमुख विशेषज्ञ' : 'Lead Specialist'}
+                    </div>
+                    <h2 className="mt-1.5 font-display text-lg font-extrabold leading-tight sm:text-2xl">
+                      {lang === 'hi' ? 'डॉ० पवन कुमार' : 'Dr. Pawan Kumar'}
+                    </h2>
+                    <div className="text-xs font-semibold text-emerald-300 sm:text-sm">
+                      {lang === 'hi'
+                        ? 'MBBS, MS (ऑर्थोपेडिक्स) • हड्डी, जोड़ एवं रीढ़ सर्जन'
+                        : 'MBBS, MS (Orthopaedics) • Bone, Joint & Spine Surgeon'}
+                    </div>
+                  </div>
+                  <Link
+                    to={localizedPath('/doctors')}
+                    className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur-xs transition hover:bg-white/25"
+                  >
+                    {lang === 'hi' ? 'प्रोफाइल देखें' : 'View Profile'}
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 pt-2.5 pb-1 text-[11px] font-semibold">
               <span className="text-[#0A224E]">
                 {lang === 'hi'

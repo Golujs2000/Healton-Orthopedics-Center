@@ -28,7 +28,12 @@ export function LightFooter() {
               <div className="text-sm font-extrabold uppercase tracking-tight text-[#0A224E]">
                 {t(config.clinicName)}
               </div>
-              <div className="text-[11px] font-medium text-[#64748B]">
+              <div className="text-[11px] font-bold text-[#0B7A4B]">
+                {lang === 'hi'
+                  ? 'हिल्टन हॉस्पिटल की एक शाखा'
+                  : 'A Branch of Healton Hospital'}
+              </div>
+              <div className="text-[10px] font-medium text-[#64748B]">
                 {lang === 'hi'
                   ? 'हड्डी, रीढ़ (Spine) एवं मल्टी-स्पेशियलिटी हॉस्पिटल'
                   : 'Orthopaedics, Spine & Multi-Speciality'}
@@ -162,7 +167,9 @@ export function LightFooter() {
       <div className="border-t border-[#E5E9F0] bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-[#64748B] sm:flex-row">
           <span>
-            © {new Date().getFullYear()} {t(config.clinicName)}, Manigachhi, Darbhanga, Bihar 847422.
+            © {new Date().getFullYear()} {t(config.clinicName)} (
+            {lang === 'hi' ? 'हिल्टन हॉस्पिटल की एक शाखा' : 'A Branch of Healton Hospital'}
+            ), Manigachhi, Darbhanga, Bihar 847422.
           </span>
           <Link to="/admin" className="underline underline-offset-2 hover:text-[#0A224E]">
             {lang === 'hi' ? 'स्टाफ / एडमिन लॉगिन' : 'Staff / Admin Login'}

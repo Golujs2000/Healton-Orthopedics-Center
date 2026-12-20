@@ -143,10 +143,10 @@ export function Navbar() {
               <div className="text-sm font-extrabold uppercase tracking-tight text-[#0A224E] sm:text-base">
                 {lang === 'hi' ? 'हिल्टन ऑर्थोपेडिक्स सेंटर' : 'HEALTON ORTHOPEDICS CENTER'}
               </div>
-              <div className="text-[10px] font-medium text-[#64748B] sm:text-[11px]">
+              <div className="text-[10px] font-bold text-[#0B7A4B] sm:text-[11px]">
                 {lang === 'hi'
-                  ? 'हड्डी, रीढ़ (Spine) एवं मल्टी-स्पेशियलिटी'
-                  : 'Orthopaedics, Spine & Multi-Speciality'}
+                  ? 'हिल्टन हॉस्पिटल की एक शाखा'
+                  : 'A Branch of Healton Hospital'}
               </div>
             </div>
           </Link>
