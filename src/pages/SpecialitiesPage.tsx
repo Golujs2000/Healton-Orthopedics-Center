@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { DEPARTMENT_PAGES } from '../data/departmentPages';
 import { useLanguage } from '../context/LanguageContext';
+import { SeoHead } from '../components/seo/SeoHead';
 
 const iconMap = {
   Bone,
@@ -63,6 +64,7 @@ export function SpecialitiesPage() {
 
   return (
     <div className="bg-white">
+      <SeoHead page="specialities" />
       {/* Header Band */}
       <section className="border-b border-[#E5E9F0] bg-[#F6F8FB] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4">

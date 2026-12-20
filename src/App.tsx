@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { ClinicStoreProvider, useClinicStore } from './context/ClinicStoreContext';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { ClinicStoreProvider } from './context/ClinicStoreContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { Navbar } from './components/layout/Navbar';
 import { LightFooter } from './components/layout/LightFooter';
@@ -15,6 +15,7 @@ import { SpecialitiesPage } from './pages/SpecialitiesPage';
 import { DoctorsPage } from './pages/DoctorsPage';
 import { FacilitiesPage } from './pages/FacilitiesPage';
 import { AdminPage } from './pages/AdminPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -34,21 +35,6 @@ function ScrollToTop() {
 }
 
 function AppShell() {
-  const { loading } = useClinicStore();
-
-  if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC]">
-        <div className="text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-sky-200 border-t-sky-600" />
-          <p className="mt-3 text-sm font-semibold text-slate-700">
-            Loading Healton Orthopedics Center...
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="flex min-h-screen flex-col bg-[#F8FAFC] pb-12 text-[#0F172A] sm:pb-0">
       <Navbar />
@@ -79,8 +65,8 @@ function AppShell() {
           {/* Admin Portal */}
           <Route path="/admin" element={<AdminPage />} />
 
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          {/* Fallback (proper 404 to prevent Soft 404s) */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <LightFooter />

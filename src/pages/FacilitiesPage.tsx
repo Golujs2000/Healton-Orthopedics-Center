@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { GallerySection } from '../components/home/GallerySection';
 import { useLanguage } from '../context/LanguageContext';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function FacilitiesPage() {
   const { lang, localizedPath } = useLanguage();
@@ -108,6 +109,7 @@ export function FacilitiesPage() {
 
   return (
     <div className="bg-white">
+      <SeoHead page="facilities" />
       <section className="border-b border-[#E5E9F0] bg-[#F6F8FB] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-wider text-[#0B7A4B]">

@@ -1,0 +1,17 @@
+{
+  "name": "Healton Orthopedics Center",
+  "short_name": "Healton Ortho",
+  "description": "Orthopaedics, Spine, Trauma & Multi-Speciality Hospital — Mithila Chowk, Manigachhi, Darbhanga, Bihar 847422",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A224E",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

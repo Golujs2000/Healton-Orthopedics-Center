@@ -3,6 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://healton-orthopedics-center.web.app/</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/" />
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/" />
@@ -11,6 +12,7 @@
   </url>
   <url>
     <loc>https://healton-orthopedics-center.web.app/hi</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/" />
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/" />
@@ -19,44 +21,272 @@
   </url>
   <url>
     <loc>https://healton-orthopedics-center.web.app/about</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/about" />
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/about" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://healton-orthopedics-center.web.app/hi/about</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/about" />
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/about" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://healton-orthopedics-center.web.app/contact</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/contact" />
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/contact" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://healton-orthopedics-center.web.app/hi/contact</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/contact" />
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/contact" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://healton-orthopedics-center.web.app/book-appointment</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/book-appointment" />
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/book-appointment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/book-appointment" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/book-appointment</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/book-appointment" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/book-appointment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/book-appointment" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/specialities</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/specialities" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/specialities" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/specialities" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/specialities</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/specialities" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/specialities" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/specialities" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/doctors</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/doctors" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/doctors" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/doctors" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/doctors</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/doctors" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/doctors" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/doctors" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/facilities</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/facilities" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/facilities" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/facilities" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://healton-orthopedics-center.web.app/hi/book-appointment</loc>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/book-appointment" />
-    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/book-appointment" />
+    <loc>https://healton-orthopedics-center.web.app/hi/facilities</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/facilities" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/facilities" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/facilities" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/departments/orthopaedics-spine</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/orthopaedics-spine" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/orthopaedics-spine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/orthopaedics-spine" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/departments/orthopaedics-spine</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/orthopaedics-spine" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/orthopaedics-spine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/orthopaedics-spine" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/departments/fracture-trauma</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/fracture-trauma" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/fracture-trauma" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/fracture-trauma" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/departments/fracture-trauma</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/fracture-trauma" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/fracture-trauma" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/fracture-trauma" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/departments/spine-slip-disc</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/spine-slip-disc" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/spine-slip-disc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/spine-slip-disc" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/departments/spine-slip-disc</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/spine-slip-disc" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/spine-slip-disc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/spine-slip-disc" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/departments/joint-arthritis</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/joint-arthritis" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/joint-arthritis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/joint-arthritis" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/departments/joint-arthritis</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/joint-arthritis" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/joint-arthritis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/joint-arthritis" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/departments/physiotherapy</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/physiotherapy" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/physiotherapy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/physiotherapy" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/departments/physiotherapy</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/physiotherapy" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/physiotherapy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/physiotherapy" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/departments/obs-gynae</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/obs-gynae" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/obs-gynae" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/obs-gynae" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/departments/obs-gynae</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/obs-gynae" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/obs-gynae" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/obs-gynae" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/departments/pediatrics</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/pediatrics" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/pediatrics" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/pediatrics" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/departments/pediatrics</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/pediatrics" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/pediatrics" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/pediatrics" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/departments/general-medicine</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/general-medicine" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/general-medicine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/general-medicine" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/departments/general-medicine</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/general-medicine" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/general-medicine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/general-medicine" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/departments/diagnostics-lab</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/diagnostics-lab" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/diagnostics-lab" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/diagnostics-lab" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healton-orthopedics-center.web.app/hi/departments/diagnostics-lab</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://healton-orthopedics-center.web.app/departments/diagnostics-lab" />
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://healton-orthopedics-center.web.app/hi/departments/diagnostics-lab" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-orthopedics-center.web.app/departments/diagnostics-lab" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

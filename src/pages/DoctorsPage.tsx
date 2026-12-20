@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Calendar, Check, Clock, Phone } from 'lucide-react';
 import { useClinicStore } from '../context/ClinicStoreContext';
 import { useLanguage } from '../context/LanguageContext';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function DoctorsPage() {
   const { store } = useClinicStore();
@@ -27,6 +28,7 @@ export function DoctorsPage() {
 
   return (
     <div className="bg-[#F6F8FB] pb-16">
+      <SeoHead page="doctors" />
       {/* Header Band */}
       <section className="border-b border-[#E5E9F0] bg-white py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4">

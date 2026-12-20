@@ -22,6 +22,7 @@ import { DEPARTMENT_PAGES, getDepartmentBySlug } from '../data/departmentPages';
 import { useClinicStore } from '../context/ClinicStoreContext';
 import { useLanguage } from '../context/LanguageContext';
 import { BookingForm } from '../components/booking/BookingForm';
+import { setLinkTag, setMetaTag } from '../components/seo/SeoHead';
 
 const iconMap = {
   Bone,
@@ -51,48 +52,133 @@ export function DepartmentDetailPage() {
   useEffect(() => {
     if (!dept) return;
     const origin =
-      typeof window !== 'undefined'
+      typeof window !== 'undefined' && window.location.origin
         ? window.location.origin
         : 'https://healton-orthopedics-center.web.app';
 
-    document.title = dept.seoTitle[lang];
-
-    const setMeta = (name: string, content: string, isProp = false) => {
-      const attr = isProp ? 'property' : 'name';
-      let el = document.querySelector(`meta[${attr}="${name}"]`);
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-
-    setMeta('description', dept.seoDescription[lang]);
-    setMeta('og:title', dept.seoTitle[lang], true);
-    setMeta('og:description', dept.seoDescription[lang], true);
-    setMeta('og:locale', lang === 'hi' ? 'hi_IN' : 'en_IN', true);
-
+    const title = dept.seoTitle[lang];
+    const description = dept.seoDescription[lang];
     const enPath = `/departments/${dept.slug}`;
     const hiPath = `/hi/departments/${dept.slug}`;
-    const setLink = (rel: string, href: string, hreflang?: string) => {
-      const selector = hreflang
-        ? `link[rel="${rel}"][hreflang="${hreflang}"]`
-        : `link[rel="${rel}"]:not([hreflang])`;
-      let el = document.querySelector(selector);
-      if (!el) {
-        el = document.createElement('link');
-        el.setAttribute('rel', rel);
-        if (hreflang) el.setAttribute('hreflang', hreflang);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('href', href);
+    const canonicalUrl = `${origin}${lang === 'hi' ? hiPath : enPath}`;
+    const ogImageUrl = `${origin}${dept.image || '/images/clinic-exterior-wide.jpg'}`;
+
+    document.title = title;
+    document.documentElement.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+
+    setMetaTag('description', description);
+    setMetaTag('robots', 'index, follow, max-image-preview:large, max-snippet:-1');
+    setMetaTag('og:type', 'website', true);
+    setMetaTag('og:site_name', 'Healton Orthopedics Center', true);
+    setMetaTag('og:title', title, true);
+    setMetaTag('og:description', description, true);
+    setMetaTag('og:url', canonicalUrl, true);
+    setMetaTag('og:image', ogImageUrl, true);
+    setMetaTag('og:locale', lang === 'hi' ? 'hi_IN' : 'en_IN', true);
+    setMetaTag('og:locale:alternate', lang === 'hi' ? 'en_IN' : 'hi_IN', true);
+    setMetaTag('twitter:card', 'summary_large_image');
+    setMetaTag('twitter:title', title);
+    setMetaTag('twitter:description', description);
+    setMetaTag('twitter:image', ogImageUrl);
+
+    setLinkTag('canonical', canonicalUrl);
+    setLinkTag('alternate', `${origin}${enPath}`, 'en-IN');
+    setLinkTag('alternate', `${origin}${hiPath}`, 'hi-IN');
+    setLinkTag('alternate', `${origin}${enPath}`, 'x-default');
+
+    // Connected MedicalWebPage + MedicalClinic + BreadcrumbList JSON-LD
+    const schemaId = 'healton-medical-clinic-jsonld';
+    let script = document.getElementById(schemaId);
+    if (!script) {
+      script = document.createElement('script');
+      script.id = schemaId;
+      script.setAttribute('type', 'application/ld+json');
+      document.head.appendChild(script);
+    }
+
+    const clinicId = `${origin}/#clinic`;
+    const physicianId = `${origin}/#dr-pawan-kumar`;
+    const schema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'MedicalClinic',
+          '@id': clinicId,
+          name:
+            lang === 'hi'
+              ? 'हिल्टन ऑर्थोपेडिक्स सेंटर'
+              : 'Healton Orthopedics Center',
+          url: origin,
+          telephone: ['+91-9325801907', '+91-9661772013'],
+          email: 'healtonhealthcare@gmail.com',
+          hasMap:
+            'https://www.google.com/maps/search/?api=1&query=26.211774189863885,86.1468873741932',
+          sameAs: [
+            'https://www.facebook.com/profile.php?id=61597988901064',
+            'https://www.instagram.com/healtonhospital/',
+          ],
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress:
+              lang === 'hi'
+                ? 'मिथिला चौक, सरस्वती विद्या मंदिर के सामने'
+                : 'Mithila Chowk, opposite Saraswati Vidya Mandir',
+            addressLocality: 'Manigachhi',
+            addressRegion: 'Bihar',
+            postalCode: '847422',
+            addressCountry: 'IN',
+          },
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: 26.211774189863885,
+            longitude: 86.1468873741932,
+          },
+        },
+        {
+          '@type': 'MedicalWebPage',
+          name: dept.title[lang],
+          description,
+          url: canonicalUrl,
+          inLanguage: lang === 'hi' ? 'hi-IN' : 'en-IN',
+          about: {
+            '@type': 'MedicalSpecialty',
+            name: dept.shortTitle[lang],
+          },
+          provider: { '@id': clinicId },
+          reviewedBy: {
+            '@type': 'Physician',
+            '@id': physicianId,
+            name: lang === 'hi' ? 'डॉ० पवन कुमार' : 'Dr. Pawan Kumar',
+            medicalSpecialty: 'Orthopedic',
+          },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: lang === 'hi' ? 'होम' : 'Home',
+              item: `${origin}${lang === 'hi' ? '/hi' : '/'}`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: lang === 'hi' ? 'सभी विभाग' : 'Specialities',
+              item: `${origin}${lang === 'hi' ? '/hi/specialities' : '/specialities'}`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: dept.shortTitle[lang],
+              item: canonicalUrl,
+            },
+          ],
+        },
+      ],
     };
 
-    setLink('canonical', `${origin}${lang === 'hi' ? hiPath : enPath}`);
-    setLink('alternate', `${origin}${enPath}`, 'en-IN');
-    setLink('alternate', `${origin}${hiPath}`, 'hi-IN');
-    setLink('alternate', `${origin}${enPath}`, 'x-default');
+    script.textContent = JSON.stringify(schema);
   }, [dept, lang]);
 
   if (!dept) {

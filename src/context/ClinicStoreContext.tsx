@@ -6,6 +6,7 @@ import type {
   ClinicDataStore,
   DepartmentService,
 } from '../types/clinic';
+import defaultSeedStore from '../data/seedStore.json';
 import {
   connectNewLocalJsonFile,
   disconnectLocalJsonFile,
@@ -63,8 +64,10 @@ function generateTokenNumber(existingCount: number): string {
 }
 
 export function ClinicStoreProvider({ children }: { children: React.ReactNode }) {
-  const [store, setStore] = useState<ClinicDataStore | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [store, setStore] = useState<ClinicDataStore | null>(
+    () => defaultSeedStore as unknown as ClinicDataStore
+  );
+  const [loading, setLoading] = useState(false);
   const [fileStatus, setFileStatus] = useState<FileStoreStatus>({
     mode: 'browser-storage',
     linkedFileName: null,
